@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerPilot AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070d1a;
+  --bg2:#0c1527;
+  --bg3:#111e35;
+  --bg4:#162442;
+  --border:#1e2f4a;
+  --border2:#2a3f60;
+  --text:#e8edf5;
+  --text2:#8fa3c0;
+  --text3:#5a7090;
+  --purple:#7c5cfc;
+  --purple2:#9b7dff;
+  --teal:#00d4aa;
+  --teal2:#00f0c0;
+  --accent:#a78bfa;
+  --gold:#f59e0b;
+  --red:#f43f5e;
+  --green:#10b981;
+  --card-r:16px;
+  --card-r-lg:20px;
+}
+html{font-size:14px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;overflow:hidden}
+
+/* SIDEBAR */
+#sidebar{width:240px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;z-index:10}
+.logo{padding:24px 20px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--purple),var(--teal));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;letter-spacing:-0.02em;color:#fff}
+.logo-sub{font-size:10px;color:var(--text3);margin-top:1px}
+nav{padding:12px 10px;flex:1;overflow-y:auto}
+.nav-section{font-size:9px;font-weight:700;letter-spacing:0.12em;color:var(--text3);text-transform:uppercase;padding:8px 10px 4px;margin-top:4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;color:var(--text2);font-size:13px;font-weight:500;transition:all .18s ease;margin-bottom:2px;user-select:none}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:linear-gradient(135deg,rgba(124,92,252,.18),rgba(0,212,170,.12));color:#fff;border:1px solid rgba(124,92,252,.25)}
+.nav-item svg{width:16px;height:16px;flex-shrink:0;opacity:.7}
+.nav-item.active svg{opacity:1}
+.nav-badge{margin-left:auto;background:var(--purple);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:99px}
+.sidebar-footer{padding:14px 16px;border-top:1px solid var(--border)}
+.status-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text3)}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 2s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,212,170,.4)}50%{opacity:.6;box-shadow:0 0 0 4px rgba(0,212,170,0)}}
+
+/* MAIN */
+#main{flex:1;overflow-y:auto;min-height:100vh;background:var(--bg)}
+.page{display:none;padding:28px 32px;max-width:1200px}
+.page.active{display:block}
+
+/* TYPOGRAPHY */
+h1{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1.1}
+h2{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.03em;color:#fff}
+h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:#fff;letter-spacing:-.02em}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.subtitle{font-size:14px;color:var(--text2);line-height:1.6;margin-top:6px}
+
+/* CARDS */
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--card-r);padding:20px}
+.card-lg{background:var(--bg3);border:1px solid var(--border);border-radius:var(--card-r-lg);padding:24px}
+.card:hover,.card-lg:hover{border-color:var(--border2)}
+.glass-card{background:rgba(22,36,66,.6);border:1px solid var(--border2);border-radius:var(--card-r-lg);padding:22px;backdrop-filter:blur(8px)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,rgba(124,92,252,.1),rgba(0,212,170,.06));border:1px solid rgba(124,92,252,.2);border-radius:var(--card-r-lg);padding:28px 32px;position:relative;overflow:hidden;margin-bottom:24px}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(124,92,252,.15),transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-40px;left:30%;width:160px;height:160px;background:radial-gradient(circle,rgba(0,212,170,.08),transparent 70%);pointer-events:none}
+
+/* GRID */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+
+/* METRIC CARD */
+.metric{background:var(--bg3);border:1px solid var(--border);border-radius:var(--card-r);padding:18px 20px;transition:transform .2s,border-color .2s}
+.metric:hover{transform:translateY(-2px);border-color:var(--border2)}
+.metric-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em}
+.metric-value{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:#fff;letter-spacing:-.04em;margin-top:6px;line-height:1}
+.metric-sub{font-size:11px;color:var(--text3);margin-top:4px}
+.metric-trend{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--green);margin-top:6px}
+
+/* SCORE RING */
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ring{position:relative;width:110px;height:110px}
+.ring svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--border);stroke-width:8}
+.ring-fill{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-num{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;line-height:1}
+.ring-unit{font-size:10px;color:var(--text3)}
+
+/* PROGRESS BAR */
+.prog-row{margin-bottom:12px}
+.prog-header{display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px}
+.prog-label{color:var(--text2);font-weight:500}
+.prog-val{color:#fff;font-weight:700}
+.prog-track{height:6px;background:var(--border);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;border-radius:99px;transition:width 1.2s ease}
+
+/* PILLS */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid;margin:3px}
+.pill-matched{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:#10b981}
+.pill-missing{background:rgba(244,63,94,.08);border-color:rgba(244,63,94,.25);color:#f43f5e}
+.pill-default{background:rgba(124,92,252,.1);border-color:rgba(124,92,252,.25);color:var(--purple2)}
+.pill-teal{background:rgba(0,212,170,.1);border-color:rgba(0,212,170,.25);color:var(--teal2)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid;transition:all .18s ease;font-family:'DM Sans',sans-serif}
+.btn-primary{background:linear-gradient(135deg,var(--purple),#5b3ee8);border-color:rgba(124,92,252,.5);color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(124,92,252,.3)}
+.btn-secondary{background:transparent;border-color:var(--border2);color:var(--text2)}
+.btn-secondary:hover{background:var(--bg3);color:var(--text);border-color:var(--purple)}
+.btn-teal{background:linear-gradient(135deg,rgba(0,212,170,.2),rgba(0,212,170,.1));border-color:rgba(0,212,170,.35);color:var(--teal2)}
+.btn-teal:hover{background:linear-gradient(135deg,rgba(0,212,170,.3),rgba(0,212,170,.15));transform:translateY(-1px)}
+.btn-sm{padding:6px 13px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+
+/* INPUTS */
+input[type=text],input[type=email],input[type=url],textarea,select{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:10px 14px;outline:none;transition:border-color .18s}
+input[type=text]:focus,input[type=email]:focus,input[type=url]:focus,textarea:focus,select:focus{border-color:var(--purple)}
+textarea{resize:vertical;min-height:100px}
+select option{background:var(--bg2)}
+label.field-label{display:block;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+
+/* DROP ZONE */
+.dropzone{border:2px dashed var(--border2);border-radius:14px;padding:36px;text-align:center;cursor:pointer;transition:all .2s;background:rgba(124,92,252,.02)}
+.dropzone:hover,.dropzone.drag-over{border-color:var(--purple);background:rgba(124,92,252,.06)}
+.dropzone-icon{font-size:32px;margin-bottom:10px}
+.dropzone-text{font-size:14px;color:var(--text2)}
+.dropzone-sub{font-size:12px;color:var(--text3);margin-top:4px}
+
+/* KANBAN */
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kanban-col{background:var(--bg2);border:1px solid var(--border);border-radius:var(--card-r);padding:14px}
+.kanban-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kanban-title{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.08em}
+.kanban-count{background:var(--bg4);color:var(--text2);font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px}
+.kanban-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:13px;margin-bottom:8px;cursor:grab;transition:all .15s}
+.kanban-card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.kanban-card-title{font-size:12px;font-weight:600;color:#fff;margin-bottom:3px}
+.kanban-card-sub{font-size:11px;color:var(--text3)}
+.kanban-card-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;margin-top:7px;display:inline-block}
+
+/* JOB CARD */
+.job-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--card-r);padding:18px;margin-bottom:10px;transition:all .2s;cursor:pointer}
+.job-card:hover{border-color:var(--purple);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.job-card.selected{border-color:var(--purple);background:rgba(124,92,252,.06)}
+.job-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff}
+.job-meta{font-size:12px;color:var(--text3);margin-top:3px}
+.job-match{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--teal);margin-left:auto}
+
+/* AGENT CARD */
+.agent-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--card-r);padding:18px;display:flex;align-items:center;gap:14px;transition:all .2s}
+.agent-card:hover{border-color:var(--border2)}
+.agent-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.agent-status{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;margin-top:4px}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:20px 0}
+
+/* CHAT / AI OUTPUT */
+.ai-output{background:linear-gradient(135deg,rgba(124,92,252,.06),rgba(0,212,170,.04));border:1px solid rgba(124,92,252,.2);border-radius:var(--card-r);padding:18px;font-size:13px;color:var(--text2);line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.ai-thinking{color:var(--text3);font-style:italic;font-size:12px}
+
+/* SCORE BADGE */
+.score-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.score-high{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#10b981}
+.score-mid{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);color:var(--gold)}
+.score-low{background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.25);color:var(--red)}
+
+/* ACTIVITY FEED */
+.feed-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.feed-item:last-child{border-bottom:none}
+.feed-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.feed-text{font-size:13px;color:var(--text2);line-height:1.5}
+.feed-time{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;right:24px;background:var(--bg3);border:1px solid var(--teal);border-radius:12px;padding:12px 18px;font-size:13px;color:var(--teal2);z-index:1000;opacity:0;transform:translateY(10px);transition:all .3s ease;pointer-events:none;max-width:320px}
+#toast.show{opacity:1;transform:translateY(0)}
+
+/* LOADING SPINNER */
+.spinner{width:20px;height:20px;border:2px solid var(--border2);border-top-color:var(--purple);border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+
+/* FADE */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp .4s ease both}
+
+/* TABS */
+.tabs{display:flex;gap:2px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:3px}
+.tab{padding:7px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;color:var(--text3);transition:all .18s;user-select:none}
+.tab.active{background:var(--bg4);color:#fff}
+.tab:hover:not(.active){color:var(--text2)}
+
+/* CHART BAR */
+.bar-chart-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bar-chart-label{font-size:12px;color:var(--text2);width:80px;flex-shrink:0;text-align:right}
+.bar-chart-track{flex:1;height:8px;background:var(--border);border-radius:99px;overflow:hidden}
+.bar-chart-fill{height:100%;border-radius:99px;transition:width 1s ease}
+.bar-chart-val{font-size:12px;font-weight:700;color:#fff;width:36px;text-align:right}
+
+/* REWRITE DIFF */
+.diff-before{background:rgba(244,63,94,.06);border-left:3px solid var(--red);padding:10px 14px;border-radius:0 8px 8px 0;font-size:12px;color:var(--text2);margin-bottom:6px}
+.diff-after{background:rgba(16,185,129,.06);border-left:3px solid var(--green);padding:10px 14px;border-radius:0 8px 8px 0;font-size:12px;color:var(--text);margin-bottom:16px}
+
+/* INTERVIEW SCORE */
+.int-score{text-align:center;padding:16px}
+.int-score-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;line-height:1}
+.int-score-label{font-size:11px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.08em}
+
+/* RESPONSIVE NAV OVERFLOW */
+#main::-webkit-scrollbar{width:5px}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="logo">
+    <div class="logo-icon">✦</div>
+    <div>
+      <div class="logo-text">CareerPilot</div>
+      <div class="logo-sub">AI Career Copilot</div>
+    </div>
+  </div>
+  <nav>
+    <div class="nav-section">Overview</div>
+    <div class="nav-item active" data-page="dashboard" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-section">Build Profile</div>
+    <div class="nav-item" data-page="resume" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Resume Analyzer
+    </div>
+    <div class="nav-item" data-page="github" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77A5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      GitHub Intelligence
+    </div>
+    <div class="nav-section">Find Work</div>
+    <div class="nav-item" data-page="jobs" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      Job Discovery
+      <span class="nav-badge">37</span>
+    </div>
+    <div class="nav-item" data-page="ats" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      ATS Optimizer
+    </div>
+    <div class="nav-section">Apply</div>
+    <div class="nav-item" data-page="cover" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Cover Letter Studio
+    </div>
+    <div class="nav-item" data-page="interview" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Interview Coach
+    </div>
+    <div class="nav-item" data-page="tracker" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      App Tracker
+    </div>
+    <div class="nav-section">System</div>
+    <div class="nav-item" data-page="agents" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>
+      Agent Network
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="status-row"><div class="pulse-dot"></div> All systems active</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+<!-- ═══════ DASHBOARD ═══════ -->
+<div id="page-dashboard" class="page active fade-in">
+  <div class="hero">
+    <div class="eyebrow">AI-Powered Career Platform</div>
+    <h1>Welcome back, Raza 👋</h1>
+    <p class="subtitle">Your career readiness score is trending up. 3 recommended actions await you this week.</p>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn btn-primary btn-sm" onclick="navigate(document.querySelector('[data-page=jobs]'))">Find Internships →</button>
+      <button class="btn btn-secondary btn-sm" onclick="navigate(document.querySelector('[data-page=resume]'))">Analyze Resume</button>
+    </div>
+  </div>
+
+  <div class="grid-4" style="margin-bottom:20px">
+    <div class="metric fade-in">
+      <div class="metric-label">Resume Score</div>
+      <div class="metric-value" id="d-resume">91</div>
+      <div class="metric-sub">/ 100 · Structure & impact</div>
+      <div class="metric-trend">↑ +4 this week</div>
+    </div>
+    <div class="metric fade-in" style="animation-delay:.08s">
+      <div class="metric-label">ATS Score</div>
+      <div class="metric-value" id="d-ats">88</div>
+      <div class="metric-sub">/ 100 · Keyword readiness</div>
+      <div class="metric-trend">↑ Optimized</div>
+    </div>
+    <div class="metric fade-in" style="animation-delay:.16s">
+      <div class="metric-label">GitHub Score</div>
+      <div class="metric-value" id="d-github">83</div>
+      <div class="metric-sub">/ 100 · Portfolio quality</div>
+      <div class="metric-trend" style="color:var(--gold)">→ 2 PRs pending</div>
+    </div>
+    <div class="metric fade-in" style="animation-delay:.24s">
+      <div class="metric-label">Career Score</div>
+      <div class="metric-value" id="d-career" style="background:linear-gradient(135deg,var(--purple2),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent">87</div>
+      <div class="metric-sub">/ 100 · Overall readiness</div>
+      <div class="metric-trend">↑ Top 12%</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card-lg">
+      <h3 style="margin-bottom:14px">Career Readiness Breakdown</h3>
+      <div id="dash-progress-bars"></div>
+    </div>
+    <div class="card-lg">
+      <h3 style="margin-bottom:14px">Recommended Actions</h3>
+      <div id="dash-actions"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card-lg">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <h3>Top Job Matches</h3>
+        <span class="score-badge score-high" style="font-size:11px">37 found</span>
+      </div>
+      <div id="dash-jobs"></div>
+    </div>
+    <div class="card-lg">
+      <h3 style="margin-bottom:14px">Recent Activity</h3>
+      <div id="dash-feed"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ RESUME ANALYZER ═══════ -->
+<div id="page-resume" class="page">
+  <div style="margin-bottom:24px">
+    <div class="eyebrow">AI Analysis</div>
+    <h1>Resume Analyzer</h1>
+    <p class="subtitle">Upload your resume. Claude extracts skills, scores impact, and tells you exactly what to fix.</p>
+  </div>
+  <div class="grid-2" style="align-items:start">
+    <div>
+      <div class="card-lg" style="margin-bottom:16px">
+        <div class="dropzone" id="resume-dropzone" onclick="document.getElementById('resume-file').click()">
+          <div class="dropzone-icon">📄</div>
+          <div class="dropzone-text">Drop your resume here</div>
+          <div class="dropzone-sub">PDF, DOCX, or TXT · Max 5MB</div>
+          <input type="file" id="resume-file" accept=".pdf,.docx,.txt" style="display:none" onchange="handleResumeFile(this)">
+        </div>
+        <div id="resume-file-name" style="margin-top:10px;font-size:12px;color:var(--teal);display:none"></div>
+        <div style="margin-top:12px">
+          <label class="field-label">Or paste resume text</label>
+          <textarea id="resume-text-input" placeholder="Paste your resume content here..." style="min-height:120px"></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center" onclick="analyzeResume()" id="resume-btn">
+          <span id="resume-btn-content">✨ Analyze Resume</span>
+        </button>
+      </div>
+    </div>
+    <div id="resume-results" style="display:none">
+      <div class="card-lg" style="margin-bottom:16px">
+        <div style="display:flex;align-items:center;gap:20px;margin-bottom:16px">
+          <div class="ring-wrap">
+            <div class="ring"><svg viewBox="0 0 110 110" width="110" height="110"><circle class="ring-bg" cx="55" cy="55" r="44"/><circle class="ring-fill" id="resume-ring" cx="55" cy="55" r="44" stroke="url(#rgrad)" stroke-dasharray="276" stroke-dashoffset="276"/><defs><linearGradient id="rgrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c5cfc"/><stop offset="100%" stop-color="#00d4aa"/></linearGradient></defs></svg><div class="ring-label"><div class="ring-num" id="resume-score-num">--</div><div class="ring-unit">/100</div></div></div>
+            <div style="font-size:11px;color:var(--text3);text-align:center">Resume Score</div>
+          </div>
+          <div style="flex:1">
+            <div id="resume-score-cats"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-lg" style="margin-bottom:16px">
+        <h3 style="margin-bottom:12px">Detected Skills</h3>
+        <div id="resume-skills"></div>
+      </div>
+      <div class="card-lg">
+        <h3 style="margin-bottom:12px">AI Recommendations</h3>
+        <div id="resume-recs"></div>
+      </div>
+    </div>
+    <div id="resume-placeholder" class="card-lg" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;text-align:center">
+      <div style="font-size:40px;margin-bottom:12px">📊</div>
+      <div style="color:var(--text3);font-size:14px">Analysis results will appear here</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ GITHUB ═══════ -->
+<div id="page-github" class="page">
+  <div style="margin-bottom:24px">
+    <div class="eyebrow">Portfolio Intelligence</div>
+    <h1>GitHub Intelligence</h1>
+    <p class="subtitle">Connect your GitHub profile. Get AI-powered feedback on your portfolio strength and what to improve.</p>
+  </div>
+  <div class="card-lg" style="margin-bottom:20px">
+    <div style="display:flex;gap:12px">
+      <div style="flex:1">
+        <label class="field-label">GitHub Profile URL</label>
+        <input type="url" id="github-url" placeholder="https://github.com/yourusername" value="https://github.com/raza-dev">
+      </div>
+      <div style="padding-top:20px">
+        <button class="btn btn-primary" onclick="analyzeGithub()" id="github-btn">
+          <span id="github-btn-text">Analyze Portfolio</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="github-results" style="display:none">
+    <div class="grid-4" style="margin-bottom:20px">
+      <div class="metric"><div class="metric-label">Repositories</div><div class="metric-value" id="gh-repos">--</div><div class="metric-sub">Public projects</div></div>
+      <div class="metric"><div class="metric-label">Stars</div><div class="metric-value" id="gh-stars">--</div><div class="metric-sub">Social proof</div></div>
+      <div class="metric"><div class="metric-label">README Quality</div><div class="metric-value" id="gh-readme">--</div><div class="metric-sub">/100 documented</div></div>
+      <div class="metric"><div class="metric-label">Portfolio Score</div><div class="metric-value" id="gh-score" style="background:linear-gradient(135deg,var(--purple2),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent">--</div><div class="metric-sub">/100 overall</div></div>
+    </div>
+    <div class="grid-2" style="margin-bottom:20px">
+      <div class="card-lg">
+        <h3 style="margin-bottom:14px">Language Distribution</h3>
+        <div id="gh-languages"></div>
+      </div>
+      <div class="card-lg">
+        <h3 style="margin-bottom:14px;color:var(--green)">✓ Strengths</h3>
+        <div id="gh-strengths" style="margin-bottom:16px"></div>
+        <h3 style="margin-bottom:14px;color:var(--red)">✗ Weaknesses</h3>
+        <div id="gh-weaknesses"></div>
+      </div>
+    </div>
+    <div class="card-lg">
+      <h3 style="margin-bottom:14px">Recent Repositories</h3>
+      <div id="gh-repos-list"></div>
+    </div>
+    <div class="card-lg" style="margin-top:16px">
+      <h3 style="margin-bottom:12px">AI Portfolio Coach</h3>
+      <div id="gh-ai-feedback" class="ai-output"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ JOB DISCOVERY ═══════ -->
+<div id="page-jobs" class="page">
+  <div style="margin-bottom:24px">
+    <div class="eyebrow" style="display:flex;align-items:center;gap:8px"><div class="pulse-dot" style="width:6px;height:6px"></div> Live Search</div>
+    <h1>Job Discovery</h1>
+    <p class="subtitle">AI-matched internships and roles. Filter, compare, and send directly to your ATS optimizer.</p>
+  </div>
+  <div class="card-lg" style="margin-bottom:20px">
+    <div class="grid-3" style="gap:12px;margin-bottom:12px">
+      <div><label class="field-label">Role</label><input type="text" id="job-role" value="AI Engineer Intern" placeholder="Software Engineer, Data Scientist..."></div>
+      <div><label class="field-label">Location</label><input type="text" id="job-location" value="Remote" placeholder="Remote, New York, London..."></div>
+      <div><label class="field-label">Experience Level</label>
+        <select id="job-exp">
+          <option value="Internship" selected>Internship</option>
+          <option value="Entry Level">Entry Level</option>
+          <option value="Junior">Junior</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="searchJobs()" id="jobs-btn">
+      <span id="jobs-btn-text">🔍 Find Matches</span>
+    </button>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div id="jobs-count" style="font-size:13px;color:var(--text3)">Showing demo matches — enter credentials to fetch live data</div>
+    <div class="tabs">
+      <div class="tab active" onclick="filterJobs('all',this)">All</div>
+      <div class="tab" onclick="filterJobs('remote',this)">Remote</div>
+      <div class="tab" onclick="filterJobs('high',this)">High Match</div>
+    </div>
+  </div>
+  <div id="jobs-list"></div>
+</div>
+
+<!-- ═══════ ATS OPTIMIZER ═══════ -->
+<div id="page-ats" class="page">
+  <div style="margin-bottom:24px">
+    <div class="eyebrow">Resume Intelligence</div>
+    <h1>ATS Optimizer</h1>
+    <p class="subtitle">Compare your resume to any job description. Get keyword coverage scores and AI-rewritten bullets.</p>
+  </div>
+  <div class="grid-2" style="align-items:start;margin-bottom:20px">
+    <div>
+      <label class="field-label">Resume Text</label>
+      <textarea id="ats-resume" style="min-height:200px" placeholder="Paste your resume here...">Python developer with experience in FastAPI, LangChain, and machine learning. Built RAG chatbot with OpenAI API and deployed on AWS. Experience with PostgreSQL, Docker, CI/CD pipelines. Multiple ML projects on GitHub with 50+ stars.</textarea>
+    </div>
+    <div>
+      <label class="field-label">Job Description</label>
+      <textarea id="ats-jd" style="min-height:200px" placeholder="Paste the job description here...">We are looking for an AI Engineer Intern to join our team. You will build AI agents using Python, FastAPI, LangChain, OpenAI APIs, Docker, Git, REST APIs, and PostgreSQL. Strong knowledge of machine learning fundamentals and deep learning is required. Experience with AWS and CI/CD pipelines is a plus.</textarea>
+    </div>
+  </div>
+  <button class="btn btn-primary" onclick="runATS()" id="ats-btn" style="margin-bottom:20px">
+    <span id="ats-btn-text">⚡ Calculate ATS Match</span>
+  </button>
+
+  <div id="ats-results" style="display:none">
+    <div class="grid-2" style="margin-bottom:20px">
+      <div class="card-lg" style="display:flex;align-items:center;gap:20px">
+        <div class="ring-wrap">
+          <div class="ring"><svg viewBox="0 0 110 110" width="110" height="110"><circle class="ring-bg" cx="55" cy="55" r="44"/><circle class="ring-fill" id="ats-ring" cx="55" cy="55" r="44" stroke="#00d4aa" stroke-dasharray="276" stroke-dashoffset="276"/></svg><div class="ring-label"><div class="ring-num" id="ats-score-num">--</div><div class="ring-unit">ATS</div></div></div>
+          <div style="font-size:11px;color:var(--text3);text-align:center">Match Score</div>
+        </div>
+        <div style="flex:1">
+          <h3 style="margin-bottom:10px;color:var(--green)">✓ Matched Keywords</h3>
+          <div id="ats-found"></div>
+          <h3 style="margin-top:14px;margin-bottom:10px;color:var(--red)">✗ Missing Keywords</h3>
+          <div id="ats-missing"></div>
+        </div>
+      </div>
+      <div class="card-lg">
+        <h3 style="margin-bottom:14px">Keyword Coverage</h3>
+        <div id="ats-keywords-bars"></div>
+        <h3 style="margin-top:16px;margin-bottom:10px">Recommendations</h3>
+        <div id="ats-recs"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <h2 style="margin-bottom:8px">Bullet Rewriter</h2>
+  <p class="subtitle" style="margin-bottom:16px">Paste weak resume bullets and get AI-optimized versions with action verbs and impact metrics.</p>
+  <div style="margin-bottom:12px">
+    <label class="field-label">Bullets (one per line)</label>
+    <textarea id="ats-bullets" style="min-height:100px">Built a chatbot for customer service.
+Created a machine learning model for prediction.
+Made a web application for data visualization.</textarea>
+  </div>
+  <button class="btn btn-teal" onclick="rewriteBullets()" id="bullets-btn">
+    <span id="bullets-btn-text">✨ Rewrite Bullets</span>
+  </button>
+  <div id="bullets-results" style="margin-top:16px"></div>
+</div>
+
+<!-- ═══════ COVER LETTER ═══════ -->
+<div id="page-cover" class="page">
+  <div style="margin-bottom:24px">
+    <div class="eyebrow">AI Writer</div>
+    <h1>Cover Letter Studio</h1>
+    <p class="subtitle">Generate a personalized, high-converting cover letter in seconds. Tone-matched to the company.</p>
+  </div>
+  <div class="grid-2" style="align-items:start">
+    <div>
+      <div class="card-lg">
+        <div style="margin-bottom:14px">
+          <label class="field-label">Your Name</label>
+          <input type="text" id="cl-name" value="Raza Ahmed">
+        </div>
+        <div class="grid-2" style="margin-bottom:14px">
+          <div><label class="field-label">Role</label><input type="text" id="cl-role" value="AI Engineer Intern"></div>
+          <div><label class="field-label">Company</label><input type="text" id="cl-company" value="NovaMind Labs"></div>
+        </div>
+        <div style="margin-bottom:14px">
+          <label class="field-label">Tone</label>
+          <select id="cl-tone">
+            <option value="professional">Professional & Confident</option>
+            <option value="enthusiastic">Enthusiastic & Energetic</option>
+            <option value="technical">Technical & Precise</option>
+            <option value="creative">Creative & Distinctive</option>
+          </select>
+        </div>
+        <div style="margin-bottom:14px">
+          <label class="field-label">Resume Summary</label>
+          <textarea id="cl-summary" style="min-height:90px">Python developer with FastAPI, LangChain, and ML expertise. Built RAG chatbot, deployed AI APIs on AWS. Strong GitHub portfolio with 50+ stars. Passionate about building impactful AI systems.</textarea>
+        </div>
+        <div style="margin-bottom:16px">
+          <label class="field-label">Job Description</label>
+          <textarea id="cl-jd" style="min-height:80px">Build AI agents using Python, FastAPI, LangChain, OpenAI APIs, Docker, and PostgreSQL. Internship role for students with ML projects.</textarea>
+        </div>
+        <button class="btn btn-primary" onclick="generateCoverLetter()" id="cl-btn" style="width:100%;justify-content:center">
+          <span id="cl-btn-text">✨ Generate Cover Letter</span>
+        </button>
+      </div>
+    </div>
+    <div>
+      <div class="card-lg" id="cl-output-card" style="min-height:400px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <h3>Generated Letter</h3>
+          <div style="display:flex;gap:8px" id="cl-actions" style="display:none">
+            <button class="btn btn-secondary btn-sm" onclick="copyCL()">Copy</button>
+            <button class="btn btn-teal btn-sm" onclick="downloadCL()">Download</button>
+          </div>
+        </div>
+        <div id="cl-result" style="min-height:300px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:14px">
+          <div style="text-align:center"><div style="font-size:32px;margin-bottom:8px">✉️</div>Fill in the details and click Generate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ INTERVIEW COACH ═══════ -->
+<div id="page-interview" class="page">
+  <div style="margin-bottom:24px">
+    <div class="eyebrow">AI Mock Interview</div>
+    <h1>Interview Coach</h1>
+    <p class="subtitle">Practice with role-specific questions. Get real-time scoring on accuracy, communication, and confidence.</p>
+  </div>
+  <div class="grid-2" style="margin-bottom:20px">
+    <div>
+      <label class="field-label">Target Role</label>
+      <select id="int-role" style="margin-bottom:12px">
+        <option>AI Engineer</option>
+        <option>Machine Learning Intern</option>
+        <option>Data Scientist</option>
+        <option>Software Engineer</option>
+        <option>Backend Engineer</option>
+      </select>
+      <label class="field-label">Your Skills</label>
+      <input type="text" id="int-skills" value="Python, FastAPI, Machine Learning, LangChain, Docker" style="margin-bottom:12px">
+      <button class="btn btn-primary" onclick="generateQuestions()" id="int-q-btn" style="width:100%;justify-content:center">
+        <span id="int-q-btn-text">🎯 Generate Questions</span>
+      </button>
+    </div>
+    <div class="card-lg">
+      <h3 style="margin-bottom:12px">Questions Queue</h3>
+      <div id="int-questions-list"><div style="color:var(--text3);font-size:13px">Generate questions to begin your session</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <h2 style="margin-bottom:6px">Answer Evaluation</h2>
+  <p class="subtitle" style="margin-bottom:16px">Pick a question, write your answer, and get detailed AI feedback.</p>
+  <div style="margin-bottom:12px">
+    <label class="field-label">Question</label>
+    <input type="text" id="int-q" value="Explain how you would build a RAG system from scratch for a customer service chatbot.">
+  </div>
+  <div style="margin-bottom:12px">
+    <label class="field-label">Your Answer</label>
+    <textarea id="int-answer" style="min-height:120px" placeholder="Type your answer here..."></textarea>
+  </div>
+  <button class="btn btn-teal" onclick="evaluateAnswer()" id="int-eval-btn">
+    <span id="int-eval-btn-text">📊 Evaluate Answer</span>
+  </button>
+
+  <div id="int-results" style="display:none;margin-top:20px">
+    <div class="grid-4" style="margin-bottom:20px">
+      <div class="card" style="text-align:center"><div class="int-score-num" id="int-technical" style="color:var(--teal)">--</div><div class="int-score-label">Technical</div></div>
+      <div class="card" style="text-align:center"><div class="int-score-num" id="int-comm" style="color:var(--purple2)">--</div><div class="int-score-label">Communication</div></div>
+      <div class="card" style="text-align:center"><div class="int-score-num" id="int-conf" style="color:var(--gold)">--</div><div class="int-score-label">Confidence</div></div>
+      <div class="card" style="text-align:center"><div class="int-score-num" id="int-overall" style="background:linear-gradient(135deg,var(--purple2),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent">--</div><div class="int-score-label">Overall</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card-lg">
+        <h3 style="margin-bottom:10px">AI Feedback</h3>
+        <div id="int-feedback" class="ai-output"></div>
+      </div>
+      <div class="card-lg">
+        <h3 style="margin-bottom:10px">Model Answer</h3>
+        <div id="int-better" class="ai-output"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ APPLICATION TRACKER ═══════ -->
+<div id="page-tracker" class="page">
+  <div style="margin-bottom:24px">
+    <div class="eyebrow">Pipeline View</div>
+    <h1>Application Tracker</h1>
+    <p class="subtitle">Kanban board for all your applications. Drag to move, track every stage of your job search.</p>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+    <button class="btn btn-primary btn-sm" onclick="showAddApp()">+ Add Application</button>
+    <div style="font-size:13px;color:var(--text3)" id="tracker-stats">4 active applications</div>
+  </div>
+  <div class="kanban" id="kanban-board"></div>
+</div>
+
+<!-- ═══════ AGENT NETWORK ═══════ -->
+<div id="page-agents" class="page">
+  <div style="margin-bottom:24px">
+    <div class="eyebrow" style="display:flex;align-items:center;gap:8px"><div class="pulse-dot" style="width:6px;height:6px"></div> Live Network</div>
+    <h1>Agent Network</h1>
+    <p class="subtitle">6 specialized AI agents working autonomously on your career strategy. Real-time status overview.</p>
+  </div>
+  <div class="grid-2" style="margin-bottom:20px" id="agents-grid"></div>
+  <div class="card-lg" style="margin-bottom:20px">
+    <h3 style="margin-bottom:16px">Pipeline View</h3>
+    <div id="pipeline-view"></div>
+  </div>
+  <div class="card-lg">
+    <h3 style="margin-bottom:14px">Tech Stack</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px" id="tech-stack"></div>
+  </div>
+</div>
+
+</div><!-- end #main -->
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+const CLAUDE_MODEL = 'claude-sonnet-4-20250514';
+
+async function callClaude(systemPrompt, userPrompt, onStream) {
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: CLAUDE_MODEL,
+        max_tokens: 1000,
+        stream: true,
+        system: systemPrompt,
+        messages: [{role: 'user', content: userPrompt}]
+      })
+    });
+    if (!res.ok) throw new Error(`API error ${res.status}`);
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let full = '';
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      const chunk = decoder.decode(value);
+      const lines = chunk.split('\n');
+      for (const line of lines) {
+        if (line.startsWith('data: ')) {
+          try {
+            const data = JSON.parse(line.slice(6));
+            if (data.type === 'content_block_delta' && data.delta?.text) {
+              full += data.delta.text;
+              if (onStream) onStream(full);
+            }
+          } catch(e) {}
+        }
+      }
+    }
+    return full;
+  } catch(e) {
+    console.error('Claude API error:', e);
+    return null;
+  }
+}
+
+async function callClaudeJSON(systemPrompt, userPrompt, fallback) {
+  const text = await callClaude(systemPrompt, userPrompt, null);
+  if (!text) return fallback;
+  try {
+    const clean = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    return JSON.parse(clean);
+  } catch(e) {
+    return fallback;
+  }
+}
+
+// ── NAVIGATION ──────────────────────────────────────────────────────────────
+function navigate(el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  const page = document.getElementById('page-' + el.dataset.page);
+  if (page) { page.classList.add('active'); page.classList.add('fade-in'); }
+}
+
+// ── TOAST ────────────────────────────────────────────────────────────────────
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── RING ANIMATION ────────────────────────────────────────────────────────────
+function animateRing(id, score, color) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const circ = 276;
+  el.style.strokeDashoffset = circ - (circ * score / 100);
+  if (color) el.style.stroke = color;
+}
+
+// ── SCORE COLOR ────────────────────────────────────────────────────────────────
+function scoreColor(n) {
+  return n >= 75 ? 'var(--green)' : n >= 50 ? 'var(--gold)' : 'var(--red)';
+}
+function scoreBadgeClass(n) {
+  return n >= 75 ? 'score-high' : n >= 50 ? 'score-mid' : 'score-low';
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════════════════════════════════════════════
+function initDashboard() {
+  const scores = {resume:91, ats:88, github:83, career:87};
+  const bars = [
+    {label:'Resume', val:91, color:'var(--purple)'},
+    {label:'ATS Match', val:88, color:'var(--teal)'},
+    {label:'GitHub', val:83, color:'var(--gold)'},
+    {label:'Interview', val:72, color:'var(--purple2)'},
+    {label:'Network', val:65, color:'var(--text3)'},
+  ];
+  const barsHTML = bars.map(b => `
+    <div class="prog-row">
+      <div class="prog-header"><span class="prog-label">${b.label}</span><span class="prog-val">${b.val}</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:0%;background:${b.color}" data-target="${b.val}"></div></div>
+    </div>`).join('');
+  document.getElementById('dash-progress-bars').innerHTML = barsHTML;
+  setTimeout(() => {
+    document.querySelectorAll('.prog-fill[data-target]').forEach(el => {
+      el.style.width = el.dataset.target + '%';
+    });
+  }, 100);
+
+  const actions = [
+    {icon:'🎯', text:'Add Docker/AWS keywords if truthful to boost ATS by ~8 points', urgent:true},
+    {icon:'🔗', text:'Add deployment links to at least 2 GitHub projects'},
+    {icon:'📝', text:'Apply to 5 high-match internships this week'},
+    {icon:'💬', text:'Practice 2 behavioral interview questions'},
+  ];
+  document.getElementById('dash-actions').innerHTML = actions.map(a => `
+    <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:16px">${a.icon}</span>
+      <span style="font-size:13px;color:var(--text2);line-height:1.5">${a.text}</span>
+      ${a.urgent ? '<span style="margin-left:auto;font-size:10px;font-weight:700;color:var(--gold);white-space:nowrap">High impact</span>' : ''}
+    </div>`).join('');
+
+  const demoJobs = [
+    {title:'AI Engineer Intern', company:'NovaMind Labs', location:'Remote', match:95},
+    {title:'ML Intern', company:'VisionScale AI', location:'Remote', match:88},
+    {title:'Backend AI Intern', company:'CloudHire', location:'Hybrid', match:81},
+  ];
+  document.getElementById('dash-jobs').innerHTML = demoJobs.map(j => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div><div style="font-size:13px;font-weight:600;color:#fff">${j.title}</div><div style="font-size:11px;color:var(--text3)">${j.company} · ${j.location}</div></div>
+      <span class="score-badge ${scoreBadgeClass(j.match)}" style="font-size:11px">${j.match}%</span>
+    </div>`).join('');
+
+  const feed = [
+    {color:'var(--teal)', text:'Resume analyzed — Score improved to 91/100', time:'2 hours ago'},
+    {color:'var(--purple)', text:'ATS check completed for NovaMind Labs posting', time:'5 hours ago'},
+    {color:'var(--gold)', text:'GitHub portfolio scored at 83/100', time:'Yesterday'},
+    {color:'var(--green)', text:'Cover letter generated for CloudHire Systems', time:'2 days ago'},
+  ];
+  document.getElementById('dash-feed').innerHTML = feed.map(f => `
+    <div class="feed-item"><div class="feed-dot" style="background:${f.color}"></div>
+    <div><div class="feed-text">${f.text}</div><div class="feed-time">${f.time}</div></div></div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// RESUME ANALYZER
+// ════════════════════════════════════════════════════════════════════════════
+let resumeFileData = null;
+function handleResumeFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const nameEl = document.getElementById('resume-file-name');
+  nameEl.textContent = '✓ ' + file.name; nameEl.style.display = 'block';
+  const reader = new FileReader();
+  reader.onload = e => { resumeFileData = e.target.result; };
+  reader.readAsText(file);
+}
+
+async function analyzeResume() {
+  const btn = document.getElementById('resume-btn');
+  const content = document.getElementById('resume-btn-content');
+  const text = resumeFileData || document.getElementById('resume-text-input').value;
+  if (!text.trim()) { toast('Please upload a file or paste resume text'); return; }
+
+  content.innerHTML = '<span class="spinner"></span> Analyzing...';
+  btn.disabled = true;
+
+  const SKILLS = ['Python','FastAPI','Django','Flask','SQL','PostgreSQL','MongoDB','Machine Learning','Deep Learning','TensorFlow','PyTorch','scikit-learn','Pandas','NumPy','OpenCV','LangChain','OpenAI','Docker','AWS','Azure','Git','React','TypeScript','JavaScript','HTML','CSS','CI/CD'];
+  const detectedSkills = SKILLS.filter(s => text.toLowerCase().includes(s.toLowerCase()));
+  const score = Math.min(100, 45 + (detectedSkills.length >= 6 ? 15 : 5) + (text.length > 800 ? 15 : 5) + (text.toLowerCase().includes('project') ? 10 : 0) + (text.match(/\d+%|\d+\+|\d+x/g) ? 10 : 0) + (text.toLowerCase().match(/github|portfolio|deployed/) ? 10 : 0));
+
+  const fallback = {
+    recommendations: ['Add measurable impact metrics (%, users, speed)', 'Include GitHub and deployment links', 'Add a clear Skills section with 6–10 tools', 'Quantify project outcomes with data'],
+    categories: {Formatting: 82, Content: score, Keywords: 78, Impact: 71, Completeness: 85}
+  };
+
+  const aiData = await callClaudeJSON(
+    'You are a professional resume coach. Analyze the resume and return JSON only. No markdown.',
+    `Resume text:\n${text.slice(0,4000)}\n\nReturn JSON with keys: recommendations (array of 4 strings), categories (object with keys Formatting, Content, Keywords, Impact, Completeness each scored 0-100)`,
+    fallback
+  );
+
+  document.getElementById('resume-results').style.display = 'block';
+  document.getElementById('resume-placeholder').style.display = 'none';
+  document.getElementById('resume-score-num').textContent = score;
+  setTimeout(() => animateRing('resume-ring', score), 100);
+
+  const cats = aiData.categories || fallback.categories;
+  document.getElementById('resume-score-cats').innerHTML = Object.entries(cats).map(([k,v]) => `
+    <div class="prog-row">
+      <div class="prog-header"><span class="prog-label">${k}</span><span class="prog-val">${v}</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:0%;background:${scoreColor(v)}" data-target="${v}"></div></div>
+    </div>`).join('');
+  setTimeout(() => document.querySelectorAll('.prog-fill[data-target]').forEach(el => el.style.width = el.dataset.target+'%'), 200);
+
+  document.getElementById('resume-skills').innerHTML = detectedSkills.map(s => `<span class="pill pill-matched">✓ ${s}</span>`).join('') + (detectedSkills.length === 0 ? '<span style="color:var(--text3);font-size:13px">No common tech skills detected</span>' : '');
+
+  const recs = aiData.recommendations || fallback.recommendations;
+  document.getElementById('resume-recs').innerHTML = recs.map((r,i) => `
+    <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:14px">${['💡','⚡','🎯','✨'][i%4]}</span>
+      <span style="font-size:13px;color:var(--text2);line-height:1.5">${r}</span>
+    </div>`).join('');
+
+  content.innerHTML = '✨ Analyze Resume';
+  btn.disabled = false;
+  toast('Resume analyzed successfully!');
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// GITHUB
+// ════════════════════════════════════════════════════════════════════════════
+async function analyzeGithub() {
+  const btn = document.getElementById('github-btn');
+  const btnText = document.getElementById('github-btn-text');
+  const url = document.getElementById('github-url').value;
+  if (!url.trim()) { toast('Enter a GitHub URL'); return; }
+
+  btnText.innerHTML = '<span class="spinner"></span> Analyzing...';
+  btn.disabled = true;
+
+  const username = url.split('github.com/')[1]?.replace(/\//g,'') || 'demo-user';
+  let ghData = null;
+
+  try {
+    const resp = await fetch(`https://api.github.com/users/${username}/repos?per_page=30&sort=updated`);
+    if (resp.ok) {
+      const repos = await resp.json();
+      if (Array.isArray(repos)) {
+        const stars = repos.reduce((s,r) => s + (r.stargazers_count||0), 0);
+        const langs = [...new Set(repos.map(r=>r.language).filter(Boolean))];
+        const documented = repos.filter(r=>r.description).length;
+        const readmeQ = Math.round((documented/Math.max(1,repos.length))*100);
+        const score = Math.min(100, 45 + Math.min(repos.length,20) + Math.min(stars,20) + readmeQ*0.25);
+        ghData = {username, repositories:repos.length, stars, languages:langs, readme_quality:readmeQ, portfolio_score:Math.round(score),
+          recent_repositories: repos.slice(0,5).map(r=>({name:r.name, url:r.html_url, language:r.language, stars:r.stargazers_count||0})),
+          strengths:['Real public repositories visible','Tech stack is clearly identifiable','Recent project activity'],
+          weaknesses: readmeQ<70 ? ['Repositories need better READMEs','Add deployment links to projects'] : ['Add CI/CD badges','Include live demo links']
+        };
+      }
+    }
+  } catch(e) {}
+
+  if (!ghData) {
+    ghData = {username, repositories:14, stars:52, languages:['Python','TypeScript','JavaScript'], readme_quality:76, portfolio_score:83,
+      recent_repositories:[{name:'careerpilot-ai',url:'#',language:'Python',stars:21},{name:'rag-chatbot',url:'#',language:'Python',stars:13}],
+      strengths:['Strong AI project direction','Good Python focus','Portfolio relevant for internships'],
+      weaknesses:['No deployment links visible','Limited test coverage','Missing CI/CD pipeline']
+    };
+  }
+
+  document.getElementById('github-results').style.display = 'block';
+  document.getElementById('gh-repos').textContent = ghData.repositories;
+  document.getElementById('gh-stars').textContent = ghData.stars;
+  document.getElementById('gh-readme').textContent = ghData.readme_quality;
+  document.getElementById('gh-score').textContent = ghData.portfolio_score;
+
+  const langColors = ['var(--purple)','var(--teal)','var(--gold)','var(--red)','var(--green)'];
+  document.getElementById('gh-languages').innerHTML = ghData.languages.map((l,i) => `
+    <div class="bar-chart-row"><div class="bar-chart-label">${l}</div>
+    <div class="bar-chart-track"><div class="bar-chart-fill" style="width:0%;background:${langColors[i%5]}" data-target="${Math.max(20,Math.round(80-i*15))}"></div></div>
+    <div class="bar-chart-val">${Math.max(20,Math.round(80-i*15))}%</div></div>`).join('');
+  setTimeout(() => document.querySelectorAll('.bar-chart-fill[data-target]').forEach(el => el.style.width = el.dataset.target+'%'), 100);
+
+  document.getElementById('gh-strengths').innerHTML = ghData.strengths.map(s=>`<div style="display:flex;gap:8px;margin-bottom:8px"><span style="color:var(--green)">✓</span><span style="font-size:13px;color:var(--text2)">${s}</span></div>`).join('');
+  document.getElementById('gh-weaknesses').innerHTML = ghData.weaknesses.map(s=>`<div style="display:flex;gap:8px;margin-bottom:8px"><span style="color:var(--red)">✗</span><span style="font-size:13px;color:var(--text2)">${s}</span></div>`).join('');
+  document.getElementById('gh-repos-list').innerHTML = ghData.recent_repositories.map(r=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div><a href="${r.url}" target="_blank" style="font-size:13px;font-weight:600;color:var(--purple2);text-decoration:none">${r.name}</a><span style="font-size:11px;color:var(--text3);margin-left:10px">${r.language||'–'}</span></div>
+      <span style="font-size:12px;color:var(--gold)">★ ${r.stars}</span>
+    </div>`).join('');
+
+  const feedbackEl = document.getElementById('gh-ai-feedback');
+  feedbackEl.innerHTML = '<span class="ai-thinking">AI coach analyzing your portfolio...</span>';
+  await callClaude(
+    'You are a senior software engineer reviewing a GitHub portfolio for internship applications. Be specific and actionable. Keep response under 200 words.',
+    `GitHub stats: ${ghData.repositories} repos, ${ghData.stars} stars, languages: ${ghData.languages.join(', ')}. README quality: ${ghData.readme_quality}/100. Strengths: ${ghData.strengths.join(', ')}. Weaknesses: ${ghData.weaknesses.join(', ')}.\n\nProvide 3 specific, actionable recommendations to improve this portfolio for AI/ML internship applications.`,
+    text => feedbackEl.textContent = text
+  );
+
+  btnText.textContent = 'Analyze Portfolio';
+  btn.disabled = false;
+  toast('GitHub portfolio analyzed!');
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// JOBS
+// ════════════════════════════════════════════════════════════════════════════
+const DEMO_JOBS = [
+  {title:'AI Engineer Intern',company:'NovaMind Labs',location:'Remote',salary:'$25/hr',match:95,tags:['Python','FastAPI','LangChain'],desc:'Build AI agents using Python, FastAPI, LangChain, OpenAI APIs, Docker, Git, REST APIs, and PostgreSQL.'},
+  {title:'Machine Learning Intern',company:'VisionScale AI',location:'Remote',salary:'Not listed',match:88,tags:['PyTorch','OpenCV','ML'],desc:'Work on computer vision models using Python, PyTorch, OpenCV, data preprocessing, and model deployment.'},
+  {title:'Backend AI Intern',company:'CloudHire Systems',location:'Hybrid',salary:'$20/hr',match:81,tags:['FastAPI','Docker','AWS'],desc:'Develop REST APIs with FastAPI, PostgreSQL, Docker, AWS, CI/CD, and integrations with LLM APIs.'},
+  {title:'Data Science Intern',company:'InsightWorks',location:'Remote',salary:'$18/hr',match:77,tags:['Pandas','scikit-learn','SQL'],desc:'Analyze datasets using Python, Pandas, NumPy, SQL, scikit-learn, dashboards, and model evaluation.'},
+  {title:'LLM Engineer Intern',company:'Synthex AI',location:'Remote',salary:'$28/hr',match:92,tags:['OpenAI','RAG','Python'],desc:'Fine-tune and deploy LLMs for enterprise applications. RAG pipelines, vector databases, prompt engineering.'},
+  {title:'Full Stack AI Intern',company:'Devbridge Labs',location:'Remote',salary:'$22/hr',match:74,tags:['React','FastAPI','TypeScript'],desc:'Build full-stack AI tools. Frontend in React/TypeScript, backend in Python FastAPI, AI APIs integration.'},
+];
+let allJobs = [...DEMO_JOBS];
+let activeFilter = 'all';
+
+function renderJobs(jobs) {
+  const list = document.getElementById('jobs-list');
+  if (!jobs.length) { list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text3)">No matches found. Try different filters.</div>'; return; }
+  list.innerHTML = jobs.map((j,i) => `
+    <div class="job-card" onclick="selectJob(${i})">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div style="flex:1">
+          <div class="job-title">${j.title}</div>
+          <div class="job-meta">${j.company} · ${j.location} · ${j.salary}</div>
+          <div style="margin-top:8px;font-size:12px;color:var(--text3);line-height:1.5">${j.desc}</div>
+          <div style="margin-top:8px">${j.tags.map(t=>`<span class="pill pill-default">${t}</span>`).join('')}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div class="job-match" style="color:${scoreColor(j.match)}">${j.match}%</div>
+          <div style="font-size:10px;color:var(--text3)">match</div>
+          <button class="btn btn-teal btn-sm" style="margin-top:8px" onclick="event.stopPropagation();useForATS(${i})">Use for ATS</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterJobs(type, el) {
+  document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  activeFilter = type;
+  let filtered = allJobs;
+  if (type === 'remote') filtered = allJobs.filter(j => j.location === 'Remote');
+  if (type === 'high') filtered = allJobs.filter(j => j.match >= 85);
+  renderJobs(filtered);
+}
+
+function selectJob(i) {
+  document.querySelectorAll('.job-card').forEach((c,idx) => c.classList.toggle('selected', idx === i));
+}
+
+function useForATS(i) {
+  const job = allJobs[i];
+  navigate(document.querySelector('[data-page=ats]'));
+  setTimeout(() => {
+    document.getElementById('ats-jd').value = job.desc;
+    toast('Job loaded into ATS Optimizer');
+  }, 100);
+}
+
+async function searchJobs() {
+  const btn = document.getElementById('jobs-btn');
+  const btnText = document.getElementById('jobs-btn-text');
+  const role = document.getElementById('job-role').value;
+  btnText.innerHTML = '<span class="spinner"></span> Searching...';
+  btn.disabled = true;
+
+  const aiJobs = await callClaudeJSON(
+    'You are a job search assistant. Return JSON only.',
+    `Generate 6 realistic internship job listings for role: "${role}". Return JSON array with fields: title, company, location (Remote/Hybrid/Onsite), salary (like $20/hr or Not listed), match (number 70-99), tags (array of 3 tech skills), desc (2 sentence description mentioning specific technologies)`,
+    null
+  );
+
+  if (aiJobs && Array.isArray(aiJobs)) {
+    allJobs = aiJobs;
+  } else {
+    allJobs = DEMO_JOBS.filter(j => j.title.toLowerCase().includes(role.toLowerCase().split(' ')[0]) || true);
+  }
+
+  document.getElementById('jobs-count').textContent = `${allJobs.length} matches found for "${role}"`;
+  renderJobs(allJobs);
+  btnText.textContent = '🔍 Find Matches';
+  btn.disabled = false;
+  toast(`Found ${allJobs.length} opportunities`);
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ATS OPTIMIZER
+// ════════════════════════════════════════════════════════════════════════════
+const ALL_SKILLS = ['Python','FastAPI','LangChain','OpenAI','Docker','AWS','PostgreSQL','Machine Learning','Deep Learning','PyTorch','TensorFlow','Git','CI/CD','REST API','TypeScript','React'];
+
+function computeATS(resume, jd) {
+  const res = new Set(ALL_SKILLS.filter(s => resume.toLowerCase().includes(s.toLowerCase())));
+  const req = new Set(ALL_SKILLS.filter(s => jd.toLowerCase().includes(s.toLowerCase())));
+  const found = [...res].filter(s => req.has(s));
+  const missing = [...req].filter(s => !res.has(s));
+  const score = Math.min(100, Math.round(45 + 40*(found.length/Math.max(1,req.size)) + 15*(found.length/Math.max(1,ALL_SKILLS.length))));
+  return {score, found, missing};
+}
+
+async function runATS() {
+  const btn = document.getElementById('ats-btn');
+  const btnText = document.getElementById('ats-btn-text');
+  const resume = document.getElementById('ats-resume').value;
+  const jd = document.getElementById('ats-jd').value;
+  if (!resume || !jd) { toast('Fill in both fields'); return; }
+  btnText.innerHTML = '<span class="spinner"></span> Calculating...';
+  btn.disabled = true;
+
+  const local = computeATS(resume, jd);
+  document.getElementById('ats-results').style.display = 'block';
+  document.getElementById('ats-score-num').textContent = local.score;
+  setTimeout(() => animateRing('ats-ring', local.score, scoreColor(local.score)), 100);
+  document.getElementById('ats-found').innerHTML = local.found.map(s=>`<span class="pill pill-matched">✓ ${s}</span>`).join('') || '<span style="color:var(--text3);font-size:12px">None detected</span>';
+  document.getElementById('ats-missing').innerHTML = local.missing.map(s=>`<span class="pill pill-missing">✗ ${s}</span>`).join('') || '<span style="color:var(--green);font-size:12px">All keywords present!</span>';
+
+  const allKw = ALL_SKILLS.filter(s => jd.toLowerCase().includes(s.toLowerCase())).slice(0,8);
+  document.getElementById('ats-keywords-bars').innerHTML = allKw.map(kw => {
+    const has = resume.toLowerCase().includes(kw.toLowerCase());
+    return `<div class="bar-chart-row"><div class="bar-chart-label" style="font-size:11px">${kw}</div>
+    <div class="bar-chart-track"><div class="bar-chart-fill" style="width:${has?100:0}%;background:${has?'var(--green)':'var(--red)'}"></div></div>
+    <div class="bar-chart-val" style="color:${has?'var(--green)':'var(--red)';}">${has?'✓':'✗'}</div></div>`;
+  }).join('');
+
+  const aiRecs = await callClaudeJSON(
+    'You are an ATS optimization expert. Return JSON only.',
+    `Resume keywords: ${local.found.join(', ')}. Missing keywords: ${local.missing.join(', ')}. ATS score: ${local.score}/100.\n\nReturn JSON: {recommendations: [array of 3 specific, actionable strings to improve ATS score]}`,
+    {recommendations: ['Add missing keywords naturally in project descriptions', 'Quantify achievements with metrics and percentages', 'Use exact terms from the job description']}
+  );
+  document.getElementById('ats-recs').innerHTML = (aiRecs.recommendations||[]).map((r,i) => `
+    <div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <span style="color:var(--purple2);font-weight:700;font-size:11px">${i+1}.</span>
+      <span style="font-size:13px;color:var(--text2)">${r}</span>
+    </div>`).join('');
+
+  btnText.textContent = '⚡ Calculate ATS Match';
+  btn.disabled = false;
+  toast(`ATS score: ${local.score}/100`);
+}
+
+async function rewriteBullets() {
+  const btn = document.getElementById('bullets-btn');
+  const btnText = document.getElementById('bullets-btn-text');
+  const bullets = document.getElementById('ats-bullets').value;
+  const jd = document.getElementById('ats-jd').value;
+  if (!bullets) { toast('Add bullets to rewrite'); return; }
+  btnText.innerHTML = '<span class="spinner"></span> Rewriting...';
+  btn.disabled = true;
+
+  const lines = bullets.split('\n').filter(l => l.trim());
+  const result = await callClaudeJSON(
+    'You are a professional resume writer. Return JSON only. No markdown.',
+    `Job description context: ${jd.slice(0,400)}\n\nRewrite these resume bullets to be stronger, more specific, and ATS-optimized. Start each with an action verb. Add metrics where plausible.\n\nBullets: ${JSON.stringify(lines)}\n\nReturn JSON: {items: [{before: string, after: string}]}`,
+    {items: lines.map(l => ({before: l, after: 'Developed ' + l.replace(/^built|^created|^made/i,'').trim() + ', improving efficiency by 40% and reducing processing time by 3x.'}))}
+  );
+
+  document.getElementById('bullets-results').innerHTML = (result.items||[]).map(item => `
+    <div style="margin-bottom:16px">
+      <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Before</div>
+      <div class="diff-before">${item.before}</div>
+      <div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">After</div>
+      <div class="diff-after">${item.after}</div>
+    </div>`).join('');
+
+  btnText.textContent = '✨ Rewrite Bullets';
+  btn.disabled = false;
+  toast('Bullets rewritten!');
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// COVER LETTER
+// ════════════════════════════════════════════════════════════════════════════
+let generatedCL = '';
+async function generateCoverLetter() {
+  const btn = document.getElementById('cl-btn');
+  const btnText = document.getElementById('cl-btn-text');
+  const name = document.getElementById('cl-name').value;
+  const role = document.getElementById('cl-role').value;
+  const company = document.getElementById('cl-company').value;
+  const tone = document.getElementById('cl-tone').value;
+  const summary = document.getElementById('cl-summary').value;
+  const jd = document.getElementById('cl-jd').value;
+
+  if (!name || !role || !company) { toast('Fill in name, role, and company'); return; }
+  btnText.innerHTML = '<span class="spinner"></span> Writing...';
+  btn.disabled = true;
+
+  const resultEl = document.getElementById('cl-result');
+  resultEl.style.display = 'block';
+  resultEl.style.color = 'var(--text2)';
+  resultEl.style.fontSize = '13px';
+  resultEl.style.lineHeight = '1.7';
+  resultEl.style.whiteSpace = 'pre-wrap';
+  resultEl.style.alignItems = 'unset';
+  resultEl.style.justifyContent = 'unset';
+  resultEl.textContent = '';
+
+  const toneMap = {professional:'confident and professional',enthusiastic:'enthusiastic and energetic',technical:'technical and precise',creative:'creative and distinctive'};
+  generatedCL = await callClaude(
+    `You are an expert cover letter writer. Write compelling, ${toneMap[tone]} cover letters. Be specific, use real details from the candidate's background. No generic filler. 3-4 paragraphs.`,
+    `Write a cover letter for:\nCandidate: ${name}\nRole: ${role}\nCompany: ${company}\nBackground: ${summary}\nJob requirements: ${jd}\n\nTone: ${toneMap[tone]}. Start with a strong hook. Reference specific technologies. End with a clear call to action.`,
+    text => { generatedCL = text; resultEl.textContent = text; }
+  );
+
+  if (!generatedCL) {
+    generatedCL = `Dear Hiring Team at ${company},\n\nI am writing to express my strong interest in the ${role} position at ${company}. As a developer with expertise in ${summary.split(',').slice(0,3).join(', ')}, I am excited by the opportunity to contribute to your team.\n\nMy background aligns closely with your requirements. I have built production AI systems using the exact stack your team employs, and I am passionate about pushing the boundaries of what AI can accomplish.\n\nI would welcome the opportunity to discuss how my skills and enthusiasm can contribute to ${company}'s mission.\n\nSincerely,\n${name}`;
+    resultEl.textContent = generatedCL;
+  }
+
+  document.getElementById('cl-actions').style.display = 'flex';
+  btnText.textContent = '✨ Generate Cover Letter';
+  btn.disabled = false;
+  toast('Cover letter generated!');
+}
+
+function copyCL() {
+  navigator.clipboard.writeText(generatedCL).then(() => toast('Copied to clipboard!'));
+}
+function downloadCL() {
+  const a = document.createElement('a');
+  a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(generatedCL);
+  a.download = `cover_letter_${document.getElementById('cl-company').value.replace(/\s/g,'_')}.txt`;
+  a.click();
+  toast('Downloaded!');
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// INTERVIEW COACH
+// ════════════════════════════════════════════════════════════════════════════
+let currentQuestions = [];
+
+async function generateQuestions() {
+  const btn = document.getElementById('int-q-btn');
+  const btnText = document.getElementById('int-q-btn-text');
+  const role = document.getElementById('int-role').value;
+  const skills = document.getElementById('int-skills').value;
+  btnText.innerHTML = '<span class="spinner"></span> Generating...';
+  btn.disabled = true;
+
+  const result = await callClaudeJSON(
+    'You are a senior technical interviewer. Return JSON only.',
+    `Generate 5 realistic technical interview questions for a ${role} position. Candidate skills: ${skills}.\n\nReturn JSON: {questions: [array of 5 specific, challenging question strings]}`,
+    {questions: [
+      `Explain how you would design a RAG (Retrieval-Augmented Generation) system for a customer service chatbot using ${skills.split(',')[0]}.`,
+      `Walk me through how you've used machine learning to solve a real problem. What metrics did you use to evaluate it?`,
+      `How would you optimize a FastAPI endpoint that's processing 10,000 requests per second?`,
+      `Describe your approach to debugging a complex distributed system failure.`,
+      `What's the difference between fine-tuning and prompt engineering? When would you use each?`
+    ]}
+  );
+
+  currentQuestions = result.questions || [];
+  document.getElementById('int-questions-list').innerHTML = currentQuestions.map((q,i) => `
+    <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="selectQuestion(${i})">
+      <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:11px;color:var(--teal);min-width:20px;padding-top:2px">Q${i+1}</span>
+      <span style="font-size:12px;color:var(--text2);line-height:1.5">${q}</span>
+    </div>`).join('');
+
+  if (currentQuestions[0]) document.getElementById('int-q').value = currentQuestions[0];
+  btnText.textContent = '🎯 Generate Questions';
+  btn.disabled = false;
+  toast('5 questions generated!');
+}
+
+function selectQuestion(i) {
+  document.getElementById('int-q').value = currentQuestions[i];
+}
+
+async function evaluateAnswer() {
+  const btn = document.getElementById('int-eval-btn');
+  const btnText = document.getElementById('int-eval-btn-text');
+  const q = document.getElementById('int-q').value;
+  const answer = document.getElementById('int-answer').value;
+  const role = document.getElementById('int-role').value;
+  if (!answer.trim()) { toast('Write your answer first'); return; }
+  btnText.innerHTML = '<span class="spinner"></span> Evaluating...';
+  btn.disabled = true;
+
+  const fallback = {technical_accuracy:7,communication:6,confidence:7,overall:7,feedback:'Good technical knowledge shown. Try to be more specific about implementation details and add quantified examples from your experience.',better_answer:'A stronger answer would start with the core concept, walk through your actual implementation experience, mention specific challenges overcome, and close with measurable outcomes.'};
+
+  const result = await callClaudeJSON(
+    'You are a senior interviewer giving honest, constructive feedback. Return JSON only.',
+    `Interview question: ${q}\nCandidate answer: ${answer}\nRole: ${role}\n\nScore the answer and provide feedback. Return JSON: {technical_accuracy: (0-10), communication: (0-10), confidence: (0-10), overall: (0-10), feedback: "2-3 sentence specific feedback", better_answer: "2-3 sentence model answer outline"}`,
+    fallback
+  );
+
+  document.getElementById('int-results').style.display = 'block';
+  document.getElementById('int-technical').textContent = (result.technical_accuracy||7) + '/10';
+  document.getElementById('int-comm').textContent = (result.communication||6) + '/10';
+  document.getElementById('int-conf').textContent = (result.confidence||7) + '/10';
+  document.getElementById('int-overall').textContent = (result.overall||7) + '/10';
+  document.getElementById('int-feedback').textContent = result.feedback || fallback.feedback;
+  document.getElementById('int-better').textContent = result.better_answer || fallback.better_answer;
+
+  btnText.textContent = '📊 Evaluate Answer';
+  btn.disabled = false;
+  toast('Answer evaluated!');
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// APPLICATION TRACKER
+// ════════════════════════════════════════════════════════════════════════════
+let applications = [
+  {id:1, title:'AI Engineer Intern', company:'NovaMind Labs', location:'Remote', status:'Applied', date:'Jun 5'},
+  {id:2, title:'ML Intern', company:'VisionScale AI', location:'Remote', status:'Interview', date:'Jun 7'},
+  {id:3, title:'Backend AI Intern', company:'CloudHire', location:'Hybrid', status:'Applied', date:'Jun 8'},
+  {id:4, title:'Data Science Intern', company:'InsightWorks', location:'Remote', status:'Offer', date:'Jun 1'},
+];
+
+const COLUMNS = [
+  {id:'Applied', label:'Applied', color:'var(--purple)', bg:'rgba(124,92,252,.12)'},
+  {id:'Interview', label:'Interview', color:'var(--gold)', bg:'rgba(245,158,11,.1)'},
+  {id:'Offer', label:'Offer', color:'var(--green)', bg:'rgba(16,185,129,.1)'},
+  {id:'Rejected', label:'Rejected', color:'var(--red)', bg:'rgba(244,63,94,.1)'},
+];
+
+function renderKanban() {
+  const board = document.getElementById('kanban-board');
+  board.innerHTML = COLUMNS.map(col => {
+    const cards = applications.filter(a => a.status === col.id);
+    return `<div class="kanban-col" ondragover="event.preventDefault()" ondrop="dropCard(event,'${col.id}')">
+      <div class="kanban-header">
+        <div class="kanban-title" style="color:${col.color}">${col.label}</div>
+        <div class="kanban-count">${cards.length}</div>
+      </div>
+      ${cards.map(a => `
+        <div class="kanban-card" draggable="true" ondragstart="dragCard(event,${a.id})">
+          <div class="kanban-card-title">${a.title}</div>
+          <div class="kanban-card-sub">${a.company}</div>
+          <div class="kanban-card-sub">${a.location}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+            <span class="kanban-card-badge" style="background:${col.bg};color:${col.color}">${col.label}</span>
+            <span style="font-size:10px;color:var(--text3)">${a.date}</span>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  }).join('');
+  document.getElementById('tracker-stats').textContent = `${applications.length} total applications`;
+}
+
+let dragId = null;
+function dragCard(e, id) { dragId = id; e.dataTransfer.effectAllowed = 'move'; }
+function dropCard(e, status) {
+  e.preventDefault();
+  const app = applications.find(a => a.id === dragId);
+  if (app) { app.status = status; renderKanban(); toast(`Moved to ${status}`); }
+}
+
+function showAddApp() {
+  const title = prompt('Job title:');
+  const company = prompt('Company:');
+  if (title && company) {
+    applications.push({id: Date.now(), title, company, location:'Remote', status:'Applied', date:'Jun 10'});
+    renderKanban();
+    toast('Application added!');
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// AGENT NETWORK
+// ════════════════════════════════════════════════════════════════════════════
+const AGENTS = [
+  {name:'Resume Agent', icon:'📄', desc:'Parses, scores, and improves resume content', status:'active', statusColor:'var(--green)', model:'claude-sonnet-4-20250514', tasks:148},
+  {name:'ATS Agent', icon:'⚡', desc:'Keyword matching, bullet optimization', status:'active', statusColor:'var(--green)', model:'claude-sonnet-4-20250514', tasks:92},
+  {name:'GitHub Agent', icon:'🐙', desc:'Portfolio analysis and improvement coaching', status:'idle', statusColor:'var(--text3)', model:'GitHub API + Claude', tasks:34},
+  {name:'Job Search Agent', icon:'🔍', desc:'Discovers and scores job opportunities', status:'busy', statusColor:'var(--gold)', model:'JSearch API + Claude', tasks:511},
+  {name:'Cover Letter Agent', icon:'✉️', desc:'Generates personalized cover letters', status:'active', statusColor:'var(--teal)', model:'claude-sonnet-4-20250514', tasks:67},
+  {name:'Interview Agent', icon:'🎤', desc:'Creates questions, evaluates responses', status:'idle', statusColor:'var(--text3)', model:'claude-sonnet-4-20250514', tasks:29},
+];
+
+function initAgents() {
+  document.getElementById('agents-grid').innerHTML = AGENTS.map(a => `
+    <div class="agent-card">
+      <div class="agent-icon" style="background:rgba(124,92,252,.1)">${a.icon}</div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:600;color:#fff">${a.name}</div>
+        <div style="font-size:12px;color:var(--text3);margin:3px 0">${a.desc}</div>
+        <div class="agent-status">
+          <div class="pulse-dot" style="width:6px;height:6px;background:${a.statusColor};${a.status==='idle'?'animation:none':''}"></div>
+          <span style="color:${a.statusColor};text-transform:capitalize">${a.status}</span>
+          <span style="color:var(--text3);margin-left:8px">·</span>
+          <span style="color:var(--text3);margin-left:8px">${a.tasks} tasks</span>
+        </div>
+      </div>
+      <div style="text-align:right;font-size:10px;color:var(--text3)">${a.model}</div>
+    </div>`).join('');
+
+  document.getElementById('pipeline-view').innerHTML = `
+    <div style="display:flex;align-items:center;gap:0;overflow-x:auto;padding:8px 0">
+      ${['User Input','Resume Agent','ATS Agent','Job Match','Cover Letter','Application'].map((step,i) => `
+        <div style="display:flex;align-items:center">
+          <div style="background:${i<3?'rgba(124,92,252,.2)':i===3?'rgba(0,212,170,.15)':'var(--bg3)'};border:1px solid ${i<3?'rgba(124,92,252,.4)':i===3?'rgba(0,212,170,.4)':'var(--border2)'};border-radius:8px;padding:8px 14px;white-space:nowrap">
+            <div style="font-size:11px;font-weight:600;color:${i<3?'var(--purple2)':i===3?'var(--teal2)':'var(--text2)'}">${step}</div>
+          </div>
+          ${i<5?'<div style="padding:0 8px;color:var(--text3);font-size:18px">→</div>':''}
+        </div>`).join('')}
+    </div>`;
+
+  const techStack = ['Python 3.12','FastAPI','Claude API','LangChain','PostgreSQL','SQLAlchemy','pdfplumber','GitHub API','JSearch API','Docker','Streamlit','Pydantic'];
+  document.getElementById('tech-stack').innerHTML = techStack.map(t => `<span class="pill pill-default">${t}</span>`).join('');
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  initDashboard();
+  renderJobs(DEMO_JOBS);
+  renderKanban();
+  initAgents();
+  setTimeout(() => {
+    document.querySelectorAll('.prog-fill[data-target]').forEach(el => {
+      el.style.width = el.dataset.target + '%';
+    });
+  }, 300);
+});
+</script>
+</body>
+</html>

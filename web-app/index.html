@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPilotAI - Premium AI Career Guidance & Job Discovery Platform</title>
+    <link rel="icon" type="image/png" href="../assets/main_dashboard.png">
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons for modern dashboard visuals -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Premium Ambient Lighting Orbs (Background Glows) -->
+    <div class="glow-orb orb-primary"></div>
+    <div class="glow-orb orb-secondary"></div>
+    <div class="glow-orb orb-accent"></div>
+
+    <div class="app-container">
+        <!-- Top Control Bar (For Prototype Demos) -->
+        <header class="prototype-bar">
+            <div class="bar-left">
+                <span class="badge badge-premium">✦ DESIGN KIT PRO</span>
+                <span class="bar-title">CareerPilotAI <span class="muted">UI/UX Showcase</span></span>
+            </div>
+            <div class="bar-right">
+                <button class="btn btn-sm btn-glass active" id="viewModeDesktop"><i class="fa-solid fa-desktop"></i> Desktop View</button>
+                <button class="btn btn-sm btn-glass" id="viewModeMobile"><i class="fa-solid fa-mobile-screen-button"></i> Mobile View</button>
+                <div class="theme-toggle" id="themeToggleBtn" title="Toggle Light/Dark Mode">
+                    <i class="fa-solid fa-moon dark-icon"></i>
+                    <i class="fa-solid fa-sun light-icon"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Device Wrapper for Virtual Mobile Showcase -->
+        <div class="device-viewport" id="deviceViewport">
+            <div class="device-frame-bezel">
+                <div class="device-notch"></div>
+                <!-- Main SaaS Container -->
+                <div class="saas-layout">
+                    
+                    <!-- LEFT SIDEBAR -->
+                    <aside class="sidebar" id="appSidebar">
+                        <div class="sidebar-header">
+                            <div class="logo">
+                                <span class="logo-icon">✦</span>
+                                <span class="logo-text">CareerPilot<span class="accent-text">AI</span></span>
+                            </div>
+                            <button class="sidebar-close-btn" id="sidebarClose"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <nav class="sidebar-nav">
+                            <div class="nav-section-title">Navigation</div>
+                            <a href="#" class="nav-item" data-tab="homepage"><i class="fa-solid fa-house"></i> Home Page</a>
+                            <a href="#" class="nav-item active" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i> Main Dashboard</a>
+                            <a href="#" class="nav-item" data-tab="assessment"><i class="fa-solid fa-clipboard-question"></i> Career Assessment</a>
+                            <a href="#" class="nav-item" data-tab="roadmap"><i class="fa-solid fa-route"></i> Career Roadmaps</a>
+                            <a href="#" class="nav-item" data-tab="coach"><i class="fa-solid fa-comment-dots"></i> AI Career Coach</a>
+                            <a href="#" class="nav-item" data-tab="resume"><i class="fa-solid fa-file-invoice"></i> Resume Builder</a>
+                            <a href="#" class="nav-item" data-tab="jobs"><i class="fa-solid fa-briefcase"></i> Job Matching</a>
+                            
+                            <div class="nav-section-title">System</div>
+                            <a href="#" class="nav-item" data-tab="settings"><i class="fa-solid fa-sliders"></i> Settings & Profile</a>
+                        </nav>
+                        <div class="sidebar-footer">
+                            <div class="user-pill-footer">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="User Profile" class="user-avatar-sm">
+                                <div class="user-info-sm">
+                                    <div class="user-name">Sarah Jenkins</div>
+                                    <div class="user-role">Premium Member</div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- MAIN CONTENT WRAPPER -->
+                    <main class="main-content">
+                        <!-- Top Navigation -->
+                        <header class="top-nav">
+                            <div class="top-nav-left">
+                                <button class="sidebar-toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+                                <div class="search-box">
+                                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                    <input type="text" placeholder="Ask AI to find jobs, optimize resume, or build paths..." id="globalSearch">
+                                    <span class="search-shortcut">⌘K</span>
+                                </div>
+                            </div>
+                            <div class="top-nav-right">
+                                <button class="icon-btn" title="AI Assistant Quick Access"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                                <button class="icon-btn" title="Notifications"><span class="badge-dot"></span><i class="fa-solid fa-bell"></i></button>
+                                <div class="nav-user-profile">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="User Profile" class="user-avatar">
+                                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                                </div>
+                            </div>
+                        </header>
+
+                        <!-- SCREEN CONTROLLER PANEL -->
+                        <div class="screen-view-panel">
+                            
+                            <!-- TAB SWITCHER: INTERACTIVE vs 4K MOCKUP -->
+                            <div class="view-type-tabs">
+                                <button class="view-tab active" id="btnShowInteractive">
+                                    <i class="fa-solid fa-laptop-code"></i> Live Interactive Prototype
+                                </button>
+                                <button class="view-tab" id="btnShowMockup">
+                                    <i class="fa-solid fa-image"></i> High-Fidelity 4K UI Mockup
+                                </button>
+                            </div>
+
+                            <!-- SCREEN VIEWS -->
+                            <div class="screen-content-wrapper">
+                                
+                                <!-- ==================== 1. HOMEPAGE HERO VIEW ==================== -->
+                                <section class="app-screen" id="screen-homepage">
+                                    <div class="screen-interactive">
+                                        <div class="hero-section">
+                                            <div class="hero-left">
+                                                <span class="hero-eyebrow">✦ GENERATIVE CAREER CO-PILOT</span>
+                                                <h1 class="hero-headline">Navigate Your Future with AI-Powered Career Intelligence</h1>
+                                                <p class="hero-subheadline">Discover your true potential. Get custom career roadmaps, real-time job matches, and professional ATS resume score audits instantly with advanced neural models.</p>
+                                                <div class="hero-actions">
+                                                    <button class="btn btn-primary btn-lg" onclick="switchTab('assessment')">Start Career Assessment <i class="fa-solid fa-arrow-right"></i></button>
+                                                    <button class="btn btn-secondary btn-lg" onclick="switchTab('jobs')">Explore Careers</button>
+                                                </div>
+                                                <div class="hero-social-proof">
+                                                    <div class="avatars-group">
+                                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="Avatar">
+                                                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="Avatar">
+                                                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt="Avatar">
+                                                    </div>
+                                                    <span>Trusted by <strong>14,000+</strong> candidates land positions at Apple, Google, and Stripe.</span>
+                                                </div>
+                                            </div>
+                                            <div class="hero-right">
+                                                <div class="visual-3d-container">
+                                                    <!-- Glowing AI Hologram Illustration -->
+                                                    <div class="neural-sphere"></div>
+                                                    <!-- Floating Career Card Widget 1 -->
+                                                    <div class="floating-widget widget-card-1 glass-card">
+                                                        <div class="widget-header">
+                                                            <span class="badge badge-cyan"><i class="fa-solid fa-code"></i> AI Developer</span>
+                                                            <span class="match-pct">98% Match</span>
+                                                        </div>
+                                                        <div class="widget-salary">$142K/yr average</div>
+                                                    </div>
+                                                    <!-- Floating Career Card Widget 2 -->
+                                                    <div class="floating-widget widget-card-2 glass-card">
+                                                        <div class="widget-header">
+                                                            <span class="badge badge-indigo"><i class="fa-solid fa-chart-line"></i> Data Scientist</span>
+                                                            <span class="match-pct">91% Match</span>
+                                                        </div>
+                                                        <div class="widget-salary">$135K/yr average</div>
+                                                    </div>
+                                                    <!-- Floating Score Progress Widget -->
+                                                    <div class="floating-widget widget-card-3 glass-card">
+                                                        <div class="progress-ring-mini">
+                                                            <svg class="ring-svg" width="40" height="40">
+                                                                <circle class="ring-bg" cx="20" cy="20" r="16"></circle>
+                                                                <circle class="ring-bar" cx="20" cy="20" r="16" style="stroke-dashoffset: 25;"></circle>
+                                                            </svg>
+                                                            <div class="ring-text">88</div>
+                                                        </div>
+                                                        <div class="widget-text-col">
+                                                            <span class="title">Resume Score</span>
+                                                            <span class="subtitle">Strong ATS Match</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="screen-mockup-view hidden">
+                                        <img src="../assets/homepage_hero.png" alt="Homepage 4K Mockup" class="mockup-img">
+                                    </div>
+                                </section>
+
+                                <!-- ==================== 2. MAIN DASHBOARD VIEW ==================== -->
+                                <section class="app-screen active" id="screen-dashboard">
+                                    <div class="screen-interactive">
+                                        <div class="dashboard-grid">
+                                            <!-- Widget: Career Match Score -->
+                                            <div class="dashboard-card glass-card span-c-1">
+                                                <div class="card-header">
+                                                    <h3>Career Match Score</h3>
+                                                    <button class="btn-icon"><i class="fa-solid fa-ellipsis"></i></button>
+                                                </div>
+                                                <div class="radial-ring-large-container">
+                                                    <div class="radial-ring-large">
+                                                        <svg class="radial-svg" viewBox="0 0 100 100">
+                                                            <circle class="radial-bg" cx="50" cy="50" r="42"></circle>
+                                                            <circle class="radial-bar" cx="50" cy="50" r="42" style="stroke-dashoffset: 79;"></circle>
+                                                        </svg>
+                                                        <div class="radial-content">
+                                                            <span class="radial-number">94</span>
+                                                            <span class="radial-label">Match %</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="match-summary-p">Your profile is a top match for <strong>Senior AI Systems Engineer</strong>.</div>
+                                            </div>
+
+                                            <!-- Widget: Skill Gap Analysis -->
+                                            <div class="dashboard-card glass-card span-c-2">
+                                                <div class="card-header">
+                                                    <h3>Skill Gap Analysis</h3>
+                                                    <span class="badge badge-accent">AI Recommended</span>
+                                                </div>
+                                                <div class="skills-list">
+                                                    <div class="skill-item">
+                                                        <div class="skill-label-row">
+                                                            <span>Python & Machine Learning</span>
+                                                            <span class="skill-pct text-success">95% Mastery</span>
+                                                        </div>
+                                                        <div class="skill-progress-track">
+                                                            <div class="skill-progress-bar bg-success" style="width: 95%"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="skill-item">
+                                                        <div class="skill-label-row">
+                                                            <span>FastAPI Backend Services</span>
+                                                            <span class="skill-pct text-primary">85% Mastery</span>
+                                                        </div>
+                                                        <div class="skill-progress-track">
+                                                            <div class="skill-progress-bar bg-primary" style="width: 85%"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="skill-item">
+                                                        <div class="skill-label-row">
+                                                            <span>Kubernetes & DevOps</span>
+                                                            <span class="skill-pct text-warning">45% Mastery (Gap)</span>
+                                                        </div>
+                                                        <div class="skill-progress-track">
+                                                            <div class="skill-progress-bar bg-warning" style="width: 45%"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="skill-item">
+                                                        <div class="skill-label-row">
+                                                            <span>System Design Architecture</span>
+                                                            <span class="skill-pct text-accent">75% Mastery</span>
+                                                        </div>
+                                                        <div class="skill-progress-track">
+                                                            <div class="skill-progress-bar bg-accent" style="width: 75%"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Widget: Career Progress & Learning -->
+                                            <div class="dashboard-card glass-card span-c-1">
+                                                <div class="card-header">
+                                                    <h3>Learning Hub Tracker</h3>
+                                                </div>
+                                                <div class="learning-progress-card">
+                                                    <div class="learning-stats">
+                                                        <div class="stat-box">
+                                                            <div class="stat-num">4 / 6</div>
+                                                            <div class="stat-lbl">Milestones</div>
+                                                        </div>
+                                                        <div class="stat-box">
+                                                            <div class="stat-num">12h</div>
+                                                            <div class="stat-lbl">Time Spent</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="timeline-quick-view">
+                                                        <div class="timeline-step done"><i class="fa-solid fa-check"></i></div>
+                                                        <div class="timeline-line done"></div>
+                                                        <div class="timeline-step done"><i class="fa-solid fa-check"></i></div>
+                                                        <div class="timeline-line done"></div>
+                                                        <div class="timeline-step active"><span class="pulse-dot"></span></div>
+                                                        <div class="timeline-line"></div>
+                                                        <div class="timeline-step"></div>
+                                                    </div>
+                                                    <div class="next-goal">Next Goal: <strong>Complete AWS Cloud Architect Cert</strong></div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Widget: AI Insights Panel -->
+                                            <div class="dashboard-card glass-card span-c-2">
+                                                <div class="card-header">
+                                                    <h3>✦ AI Coach Insights</h3>
+                                                    <button class="btn btn-sm btn-glass-primary" onclick="switchTab('coach')">Chat Now</button>
+                                                </div>
+                                                <div class="ai-insight-content">
+                                                    <div class="insight-avatar-glow">
+                                                        <span class="avatar-star">✦</span>
+                                                    </div>
+                                                    <div class="insight-text-wrapper">
+                                                        <h4 class="insight-title">Optimize your Docker credentials</h4>
+                                                        <p class="insight-desc">Candidates with Cloud deployments increase application callback rates by 34%. Add your deployment link to the resume builder to automatically highlight these projects.</p>
+                                                    </div>
+                                                </div>
+                                                <div class="insight-actions">
+                                                    <button class="insight-chip"><i class="fa-solid fa-plus"></i> Import Project</button>
+                                                    <button class="insight-chip"><i class="fa-solid fa-magnifying-glass"></i> Find AWS Jobs</button>
+                                                </div>
+                                            </div>
+
+                                            <!-- Widget: Job Opportunities Feed -->
+                                            <div class="dashboard-card glass-card span-c-2">
+                                                <div class="card-header">
+                                                    <h3>Top Job Opportunities</h3>
+                                                    <button class="btn btn-link" onclick="switchTab('jobs')">See all</button>
+                                                </div>
+                                                <div class="job-opportunity-list">
+                                                    <div class="job-mini-card">
+                                                        <div class="job-logo bg-google">G</div>
+                                                        <div class="job-details">
+                                                            <div class="job-title-row">
+                                                                <h4 class="job-name">Senior AI Engineer</h4>
+                                                                <span class="job-badge match">96% Match</span>
+                                                            </div>
+                                                            <div class="job-sub">Google DeepMind · Remote · $160K - $190K</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="job-mini-card">
+                                                        <div class="job-logo bg-stripe">S</div>
+                                                        <div class="job-details">
+                                                            <div class="job-title-row">
+                                                                <h4 class="job-name">Full Stack Developer (Next.js)</h4>
+                                                                <span class="job-badge match">88% Match</span>
+                                                            </div>
+                                                            <div class="job-sub">Stripe · New York, NY · $145K - $170K</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="screen-mockup-view hidden">
+                                        <img src="../assets/main_dashboard.png" alt="Main Dashboard 4K Mockup" class="mockup-img">
+                                    </div>
+                                </section>
+
+                                <!-- ==================== 3. CAREER ASSESSMENT VIEW ==================== -->
+                                <section class="app-screen" id="screen-assessment">
+                                    <div class="screen-interactive">
+                                        <div class="assessment-container">
+                                            <div class="assessment-header">
+                                                <div class="progress-bar-container">
+                                                    <div class="progress-info">
+                                                        <span>Question <strong>4 of 10</strong></span>
+                                                        <span>Progress <strong>40%</strong></span>
+                                                    </div>
+                                                    <div class="progress-bar-track">
+                                                        <div class="progress-bar-fill" style="width: 40%"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="assessment-card-wrapper">
+                                                <div class="assessment-card glass-card active">
+                                                    <span class="question-category">✦ TECHNICAL PREFERENCE</span>
+                                                    <h2 class="question-text">Which of the following describes your preferred development workflow and problem-solving method?</h2>
+                                                    <div class="answers-list">
+                                                        <button class="answer-option active" onclick="selectAnswer(this)">
+                                                            <span class="option-letter">A</span>
+                                                            <span class="option-text">Architecting deep neural models, training pipelines, and optimizing algorithmic accuracy.</span>
+                                                            <i class="fa-solid fa-circle-check check-icon"></i>
+                                                        </button>
+                                                        <button class="answer-option" onclick="selectAnswer(this)">
+                                                            <span class="option-letter">B</span>
+                                                            <span class="option-text">Designing responsive web layouts, micro-animations, and fluid user experiences.</span>
+                                                            <i class="fa-solid fa-circle-check check-icon"></i>
+                                                        </button>
+                                                        <button class="answer-option" onclick="selectAnswer(this)">
+                                                            <span class="option-letter">C</span>
+                                                            <span class="option-text">Scaling backend infrastructures, managing Kubernetes, and establishing CI/CD setups.</span>
+                                                            <i class="fa-solid fa-circle-check check-icon"></i>
+                                                        </button>
+                                                        <button class="answer-option" onclick="selectAnswer(this)">
+                                                            <span class="option-letter">D</span>
+                                                            <span class="option-text">Analyzing product metrics, writing requirements, and bridging business strategy with tech.</span>
+                                                            <i class="fa-solid fa-circle-check check-icon"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="assessment-actions">
+                                                <button class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                                                <button class="btn btn-primary" onclick="nextQuestion()">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="screen-mockup-view hidden">
+                                        <img src="../assets/career_assessment.png" alt="Career Assessment 4K Mockup" class="mockup-img">
+                                    </div>
+                                </section>
+
+                                <!-- ==================== 4. CAREER ROADMAP VIEW ==================== -->
+                                <section class="app-screen" id="screen-roadmap">
+                                    <div class="screen-interactive">
+                                        <div class="roadmap-page-layout">
+                                            <div class="roadmap-title-row">
+                                                <div>
+                                                    <h2>AI Systems Architect Roadmap</h2>
+                                                    <p class="muted">Your personalized skill roadmap generated by GPT-4 intelligence.</p>
+                                                </div>
+                                                <button class="btn btn-glass-cyan"><i class="fa-solid fa-download"></i> Export Roadmap</button>
+                                            </div>
+
+                                            <div class="roadmap-timeline">
+                                                <!-- Milestone 1 -->
+                                                <div class="roadmap-milestone completed">
+                                                    <div class="milestone-badge"><i class="fa-solid fa-check"></i></div>
+                                                    <div class="milestone-content glass-card">
+                                                        <div class="milestone-header">
+                                                            <h3>Milestone 1: Backend Engineering Fundamentals</h3>
+                                                            <span class="status-badge complete">Completed</span>
+                                                        </div>
+                                                        <p class="milestone-desc">Master Python, FastAPI frameworks, synchronous vs asynchronous models, SQL databases, and containerization with Docker.</p>
+                                                        <div class="milestone-badges">
+                                                            <span class="badge badge-sm badge-glass"><i class="fa-brands fa-python"></i> Python 3.11</span>
+                                                            <span class="badge badge-sm badge-glass"><i class="fa-solid fa-cube"></i> Docker</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Milestone 2 -->
+                                                <div class="roadmap-milestone active">
+                                                    <div class="milestone-badge"><span class="pulse-indicator"></span></div>
+                                                    <div class="milestone-content glass-card">
+                                                        <div class="milestone-header">
+                                                            <h3>Milestone 2: Machine Learning Ops & APIs</h3>
+                                                            <span class="status-badge progress">In Progress</span>
+                                                        </div>
+                                                        <p class="milestone-desc">Understand PyTorch foundations, huggingface transformers, LLM prompt engineering, and building agentic pipelines with LangChain.</p>
+                                                        <div class="milestone-badges">
+                                                            <span class="badge badge-sm badge-cyan"><i class="fa-solid fa-brain"></i> LangChain</span>
+                                                            <span class="badge badge-sm badge-glass"><i class="fa-solid fa-network-wired"></i> Transformers</span>
+                                                        </div>
+                                                        <div class="certification-box">
+                                                            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+                                                            <div class="cert-details">
+                                                                <h4>DeepLearning.AI: LangChain Certificate</h4>
+                                                                <p>Highly recommended certification to boost your resume score by +12 pts.</p>
+                                                            </div>
+                                                            <button class="btn btn-sm btn-primary">Enroll Now</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Milestone 3 -->
+                                                <div class="roadmap-milestone pending">
+                                                    <div class="milestone-badge"><i class="fa-solid fa-lock"></i></div>
+                                                    <div class="milestone-content glass-card">
+                                                        <div class="milestone-header">
+                                                            <h3>Milestone 3: Cloud Infrastructure & Scalability</h3>
+                                                            <span class="status-badge locked">Locked</span>
+                                                        </div>
+                                                        <p class="milestone-desc">Scale your workloads. Learn Kubernetes orchestration, AWS cloud deployments, serverless functions, and database caching patterns using Redis.</p>
+                                                        <div class="milestone-badges">
+                                                            <span class="badge badge-sm badge-glass">Kubernetes</span>
+                                                            <span class="badge badge-sm badge-glass">AWS Solutions Architect</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="screen-mockup-view hidden">
+                                        <img src="../assets/career_roadmap.png" alt="Career Roadmap 4K Mockup" class="mockup-img">
+                                    </div>
+                                </section>
+
+                                <!-- ==================== 5. AI CAREER COACH VIEW ==================== -->
+                                <section class="app-screen" id="screen-coach">
+                                    <div class="screen-interactive">
+                                        <div class="coach-chat-container">
+                                            <!-- Coach header -->
+                                            <div class="coach-header">
+                                                <div class="coach-avatar-profile">
+                                                    <div class="avatar-glow">✦</div>
+                                                    <div class="avatar-details">
+                                                        <h4>PilotAI Career Coach</h4>
+                                                        <span class="avatar-status"><span class="pulse-dot"></span> Active Career Expert Agent</span>
+                                                    </div>
+                                                </div>
+                                                <div class="coach-actions">
+                                                    <button class="btn-icon" title="Start New Chat"><i class="fa-solid fa-rotate-left"></i></button>
+                                                    <button class="btn-icon" title="Voice Interaction"><i class="fa-solid fa-microphone"></i></button>
+                                                </div>
+                                            </div>
+
+                                            <!-- Chat logs -->
+                                            <div class="chat-messages-log" id="chatMessagesLog">
+                                                <!-- Message 1 (System / Coach) -->
+                                                <div class="chat-message message-coach">
+                                                    <div class="message-bubble glass-card">
+                                                        Hello Sarah! I have analyzed your resume and GitHub profiles. I noticed you are targeting **Machine Learning Engineering** roles, but lack cloud scaling credentials. How can I help guide your prep today?
+                                                    </div>
+                                                </div>
+                                                <!-- Message 2 (User) -->
+                                                <div class="chat-message message-user">
+                                                    <div class="message-bubble">
+                                                        Which certification should I prioritize first to qualify for Apple or Stripe MLE roles?
+                                                    </div>
+                                                </div>
+                                                <!-- Message 3 (Coach) -->
+                                                <div class="chat-message message-coach">
+                                                    <div class="message-bubble glass-card">
+                                                        For top tier SaaS companies like Apple or Stripe, focus on **AWS Certified Machine Learning - Specialty** or **Google Cloud Professional ML Engineer**. These show proof of enterprise-level model scaling. I have added this recommended milestone to your Career Roadmap!
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Chat input controls -->
+                                            <div class="chat-input-controls">
+                                                <div class="smart-suggestions-chips">
+                                                    <button class="chip-btn" onclick="sendQuickMessage('What skills am I missing for AWS roles?')">What skills am I missing for AWS?</button>
+                                                    <button class="chip-btn" onclick="sendQuickMessage('Review my latest resume bullets')">Review my resume bullets</button>
+                                                    <button class="chip-btn" onclick="sendQuickMessage('Give me mock interview questions for Google')">Google mock questions</button>
+                                                </div>
+                                                <form class="chat-input-row" id="chatInputForm">
+                                                    <button class="chat-input-action-btn" type="button" title="Upload file / resume"><i class="fa-solid fa-paperclip"></i></button>
+                                                    <input type="text" placeholder="Type a message or ask for career guidance..." id="chatInputField" autocomplete="off">
+                                                    <button class="chat-input-send-btn" type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="screen-mockup-view hidden">
+                                        <img src="../assets/ai_career_coach.png" alt="AI Coach 4K Mockup" class="mockup-img">
+                                    </div>
+                                </section>
+
+                                <!-- ==================== 6. RESUME BUILDER VIEW ==================== -->
+                                <section class="app-screen" id="screen-resume">
+                                    <div class="screen-interactive">
+                                        <div class="resume-builder-layout">
+                                            
+                                            <!-- Left panel: Edit and Optimization -->
+                                            <div class="resume-edit-panel">
+                                                <div class="panel-header">
+                                                    <h3>ATS Match Optimizer</h3>
+                                                    <div class="ats-ring-small">
+                                                        <svg viewBox="0 0 36 36" class="circular-chart">
+                                                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                                            <path class="circle-fill" stroke-dasharray="88, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                                        </svg>
+                                                        <div class="ats-percentage">88%</div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="resume-editor-sections">
+                                                    <!-- Section: Bullet optimizer -->
+                                                    <div class="resume-form-section glass-card">
+                                                        <h4 class="form-title"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Bullet Improver</h4>
+                                                        <p class="muted">Paste your resume bullet point to optimize it with impact verbs.</p>
+                                                        <textarea class="form-textarea" id="bulletInput" placeholder="e.g. Built a machine learning model for predicting sales."></textarea>
+                                                        <button class="btn btn-primary btn-full-width" id="btnOptimizeBullet" type="button">Optimize Bullet Point</button>
+                                                        
+                                                        <div class="optimized-result-container hidden" id="optimizedContainer">
+                                                            <h5>Optimized Version (ATS Score Booster)</h5>
+                                                            <div class="optimized-result" id="optimizedBulletResult">
+                                                                "Engineered and deployed a custom XGBoost model using Python to forecast retail sales, improving forecast accuracy by 17% and reducing database retrieval latencies."
+                                                            </div>
+                                                            <button class="btn btn-sm btn-secondary" onclick="copyOptimizedBullet()"><i class="fa-solid fa-copy"></i> Copy to Resume</button>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Section: Template Choice -->
+                                                    <div class="resume-form-section glass-card">
+                                                        <h4 class="form-title"><i class="fa-solid fa-palette"></i> Template Gallery</h4>
+                                                        <div class="template-selector-grid">
+                                                            <div class="template-thumb active">
+                                                                <div class="template-preview-mock minimalist"></div>
+                                                                <span>Linear Minimal</span>
+                                                            </div>
+                                                            <div class="template-thumb">
+                                                                <div class="template-preview-mock corporate"></div>
+                                                                <span>Stripe Slate</span>
+                                                            </div>
+                                                            <div class="template-thumb">
+                                                                <div class="template-preview-mock creative"></div>
+                                                                <span>Cyber Accent</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Right panel: Live Resume Preview -->
+                                            <div class="resume-preview-panel">
+                                                <div class="preview-header">
+                                                    <span>Live Document Preview</span>
+                                                    <button class="btn btn-sm btn-glass"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+                                                </div>
+                                                <div class="resume-paper">
+                                                    <div class="resume-header-preview">
+                                                        <h1 id="resName">Sarah Jenkins</h1>
+                                                        <p>sarah.jenkins@gmail.com · San Francisco, CA · github.com/sjenkins-dev</p>
+                                                    </div>
+                                                    <div class="resume-section-preview">
+                                                        <h2>EXPERIENCE</h2>
+                                                        <div class="job-item-preview">
+                                                            <div class="title-row">
+                                                                <strong>AI Engineer Associate</strong>
+                                                                <span>2024 - Present</span>
+                                                            </div>
+                                                            <div class="company-row">DeepMind Technologies · London / Remote</div>
+                                                            <ul class="bullets-list-preview">
+                                                                <li>Engineered scalable FastAPI services handling over 14M inferences daily.</li>
+                                                                <li>Spearheaded integration of LangChain orchestrations reducing prompt latency by 23%.</li>
+                                                                <li>Designed secure Docker container templates for deployment across AWS clusters.</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                    <div class="resume-section-preview">
+                                                        <h2>EDUCATION</h2>
+                                                        <div class="job-item-preview">
+                                                            <div class="title-row">
+                                                                <strong>M.S. in Computer Science</strong>
+                                                                <span>2022 - 2024</span>
+                                                            </div>
+                                                            <div class="company-row">Stanford University · Palo Alto, CA</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="screen-mockup-view hidden">
+                                        <img src="../assets/resume_builder.png" alt="Resume Builder 4K Mockup" class="mockup-img">
+                                    </div>
+                                </section>
+
+                                <!-- ==================== 7. JOB MATCHING VIEW ==================== -->
+                                <section class="app-screen" id="screen-jobs">
+                                    <div class="screen-interactive">
+                                        <div class="jobs-portal-layout">
+                                            
+                                            <!-- Filters Sidebar -->
+                                            <aside class="jobs-filters-sidebar glass-card">
+                                                <h3>Advanced Filters</h3>
+                                                <div class="filter-group">
+                                                    <label class="filter-label">Match Percentage</label>
+                                                    <div class="slider-wrapper">
+                                                        <input type="range" class="range-slider" min="50" max="100" value="85" id="matchSlider">
+                                                        <div class="slider-val-row">
+                                                            <span>Min Match:</span>
+                                                            <strong id="matchSliderVal">85%</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="filter-group">
+                                                    <label class="filter-label">Role Category</label>
+                                                    <label class="checkbox-container">
+                                                        <input type="checkbox" checked data-category="AI">
+                                                        <span class="checkmark"></span> AI & Machine Learning
+                                                    </label>
+                                                    <label class="checkbox-container">
+                                                        <input type="checkbox" checked data-category="Fullstack">
+                                                        <span class="checkmark"></span> Full-Stack Web Development
+                                                    </label>
+                                                    <label class="checkbox-container">
+                                                        <input type="checkbox" checked data-category="Cloud">
+                                                        <span class="checkmark"></span> Cloud Architecture
+                                                    </label>
+                                                </div>
+                                                <div class="filter-group">
+                                                    <label class="filter-label">Salary Threshold</label>
+                                                    <select class="form-select" id="salarySelect">
+                                                        <option value="100000">$100k+ / year</option>
+                                                        <option value="120000" selected>$120k+ / year</option>
+                                                        <option value="150000">$150k+ / year</option>
+                                                    </select>
+                                                </div>
+                                            </aside>
+
+                                            <!-- Jobs Grid -->
+                                            <div class="jobs-feed-wrapper">
+                                                <div class="feed-header">
+                                                    <h2>AI-Matched Jobs for You</h2>
+                                                    <span class="jobs-count"><strong id="matchedJobsCount">3</strong> matches found</span>
+                                                </div>
+                                                
+                                                <div class="jobs-list-grid" id="jobsGridContainer">
+                                                    <!-- Job Card 1 -->
+                                                    <div class="job-portal-card glass-card" data-match="96" data-category="AI" data-salary="160000">
+                                                        <div class="job-card-header">
+                                                            <div class="logo bg-google">G</div>
+                                                            <div class="company-details">
+                                                                <h4>Senior AI Research Engineer</h4>
+                                                                <span class="company-name">Google DeepMind</span>
+                                                            </div>
+                                                            <div class="match-ring-small">
+                                                                <svg viewBox="0 0 36 36" class="circular-chart-sm">
+                                                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                                                    <path class="circle-fill-green" stroke-dasharray="96, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                                                </svg>
+                                                                <div class="match-pct">96%</div>
+                                                            </div>
+                                                        </div>
+                                                        <p class="job-description-short">Lead development of core visual-language models. Establish model scalability matrices and train custom model architectures.</p>
+                                                        <div class="job-meta-row">
+                                                            <span><i class="fa-solid fa-location-dot"></i> London / Remote</span>
+                                                            <span><i class="fa-solid fa-money-bill-wave"></i> $160K - $190K</span>
+                                                        </div>
+                                                        <div class="job-card-footer">
+                                                            <div class="tech-pills">
+                                                                <span class="badge badge-sm badge-glass">PyTorch</span>
+                                                                <span class="badge badge-sm badge-glass">LLMs</span>
+                                                            </div>
+                                                            <button class="btn btn-sm btn-primary">Apply Instantly</button>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Job Card 2 -->
+                                                    <div class="job-portal-card glass-card" data-match="88" data-category="Fullstack" data-salary="145000">
+                                                        <div class="job-card-header">
+                                                            <div class="logo bg-stripe">S</div>
+                                                            <div class="company-details">
+                                                                <h4>Full Stack Engineer (Payments)</h4>
+                                                                <span class="company-name">Stripe</span>
+                                                            </div>
+                                                            <div class="match-ring-small">
+                                                                <svg viewBox="0 0 36 36" class="circular-chart-sm">
+                                                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                                                    <path class="circle-fill-blue" stroke-dasharray="88, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                                                </svg>
+                                                                <div class="match-pct">88%</div>
+                                                            </div>
+                                                        </div>
+                                                        <p class="job-description-short">Integrate core payment platforms, write Next.js components, and optimize React dashboard components for responsive layouts.</p>
+                                                        <div class="job-meta-row">
+                                                            <span><i class="fa-solid fa-location-dot"></i> New York / Remote</span>
+                                                            <span><i class="fa-solid fa-money-bill-wave"></i> $145K - $170K</span>
+                                                        </div>
+                                                        <div class="job-card-footer">
+                                                            <div class="tech-pills">
+                                                                <span class="badge badge-sm badge-glass">Next.js</span>
+                                                                <span class="badge badge-sm badge-glass">React</span>
+                                                            </div>
+                                                            <button class="btn btn-sm btn-primary">Apply Instantly</button>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Job Card 3 -->
+                                                    <div class="job-portal-card glass-card" data-match="91" data-category="Cloud" data-salary="150000">
+                                                        <div class="job-card-header">
+                                                            <div class="logo bg-amazon">A</div>
+                                                            <div class="company-details">
+                                                                <h4>Cloud Infrastructure MLE</h4>
+                                                                <span class="company-name">Amazon Web Services</span>
+                                                            </div>
+                                                            <div class="match-ring-small">
+                                                                <svg viewBox="0 0 36 36" class="circular-chart-sm">
+                                                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                                                    <path class="circle-fill-green" stroke-dasharray="91, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                                                </svg>
+                                                                <div class="match-pct">91%</div>
+                                                            </div>
+                                                        </div>
+                                                        <p class="job-description-short">Establish robust model pipelines on SageMaker, manage Kubernetes clusters, and scale container instances for low latency inference.</p>
+                                                        <div class="job-meta-row">
+                                                            <span><i class="fa-solid fa-location-dot"></i> Seattle, WA</span>
+                                                            <span><i class="fa-solid fa-money-bill-wave"></i> $150K - $180K</span>
+                                                        </div>
+                                                        <div class="job-card-footer">
+                                                            <div class="tech-pills">
+                                                                <span class="badge badge-sm badge-glass">AWS</span>
+                                                                <span class="badge badge-sm badge-glass">Kubernetes</span>
+                                                            </div>
+                                                            <button class="btn btn-sm btn-primary">Apply Instantly</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="screen-mockup-view hidden">
+                                        <!-- Since we had a quota exhaust for jobs, let's display Dashboard mockup as a high-fidelity reference of elements -->
+                                        <img src="../assets/main_dashboard.png" alt="Job Matching Mockup Reference" class="mockup-img">
+                                    </div>
+                                </section>
+
+                                <!-- ==================== 8. SETTINGS VIEW ==================== -->
+                                <section class="app-screen" id="screen-settings">
+                                    <div class="screen-interactive">
+                                        <div class="settings-page glass-card">
+                                            <h3>Candidate Profile & Settings</h3>
+                                            <p class="muted">Update details used by the AI Career Coach to matches roles and write resumes.</p>
+                                            <div class="settings-form">
+                                                <div class="form-row">
+                                                    <div class="form-col">
+                                                        <label>Full Name</label>
+                                                        <input type="text" value="Sarah Jenkins" class="form-input">
+                                                    </div>
+                                                    <div class="form-col">
+                                                        <label>Email Address</label>
+                                                        <input type="email" value="sarah.jenkins@gmail.com" class="form-input">
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="form-col">
+                                                        <label>Preferred Role Title</label>
+                                                        <input type="text" value="Machine Learning Engineer" class="form-input">
+                                                    </div>
+                                                    <div class="form-col">
+                                                        <label>Preferred Work Setup</label>
+                                                        <select class="form-select">
+                                                            <option>Remote only</option>
+                                                            <option>Hybrid (SF/Bay Area)</option>
+                                                            <option>Onsite</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="form-col">
+                                                        <label>Primary Skills (Comma Separated)</label>
+                                                        <textarea class="form-input" style="height: 80px;">Python, PyTorch, FastAPI, Docker, SQL, Git</textarea>
+                                                    </div>
+                                                </div>
+                                                <button class="btn btn-primary">Save Profile Data</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="screen-mockup-view hidden">
+                                        <img src="../assets/main_dashboard.png" alt="Settings Screen Mockup Reference" class="mockup-img">
+                                    </div>
+                                </section>
+
+                            </div>
+
+                        </div>
+                    </main>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
