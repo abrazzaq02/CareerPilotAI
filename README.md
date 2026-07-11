@@ -1,5 +1,7 @@
 
+# CareerPilot AI
 
+AI-powered internship and job application agent with resume analysis, GitHub intelligence, job discovery, ATS matching, cover letter generation, interview coaching, and application tracking.
 This is a portfolio-grade MVP designed to look like a real SaaS product, not a tutorial clone.
 
 ## Features
